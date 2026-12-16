@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>칵테일 40종 핵심 암기 · Duolingo 단답형 전용 마스터 (칵테일명 · 제조기법 · 대표 술 · 리큐르)</title>
+<style>
+  :root {
+    --primary: #58cc02;
+    --primary-dark: #46a302;
+    --secondary: #1cb0f6;
+    --secondary-dark: #1185ba;
+    --accent: #ffc800;
+    --accent-dark: #e5b400;
+    --danger: #ff4b4b;
+    --danger-dark: #d33131;
+    --purple: #ce82ff;
+    --purple-dark: #a55eea;
+    --bg: #f7f9fa;
+    --card: #ffffff;
+    --text: #3c3c3c;
+    --text-light: #777777;
+    --border: #e5e5e5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  header {
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { font-weight: 800; font-size: 1.08rem; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .ver-tag { background: #fff3cd; color: #9c6b00; font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; font-weight: 800; border: 1px solid #ffeeba; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 0.9rem; flex-wrap: wrap; }
+  .stat-item { display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 12px; background: #f0f4f8; }
+  .stat-hearts { color: var(--danger); }
+  .stat-xp { color: #d99b00; }
+  .stat-lvl { color: var(--secondary-dark); }
+  .btn-heart-mini {
+    background: #ffe3e3; color: var(--danger-dark); border: 1.5px solid #ffb8b8;
+    border-radius: 10px; padding: 4px 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+  }
+  .btn-heart-mini:hover { background: #ffc9c9; }
+
+  main { max-width: 880px; width: 100%; margin: 0 auto; padding: 20px; flex: 1; }
+
+  .controls-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .controls-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .controls-row:last-child { margin-bottom: 0; }
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 2px solid var(--border);
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active { background: var(--secondary); color: #fff; border-color: var(--secondary-dark); }
+  .btn-action {
+    border: none;
+    border-bottom: 4px solid var(--primary-dark);
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: transform 0.1s;
+  }
+  .btn-action:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .btn-secondary { background: var(--secondary); border-bottom-color: var(--secondary-dark); }
+  .btn-purple { background: var(--purple); border-bottom-color: var(--purple-dark); }
+  .btn-danger { background: var(--danger); border-bottom-color: var(--danger-dark); }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+  }
+
+  .unit-section { margin-bottom: 28px; }
+  .unit-header {
+    background: linear-gradient(135deg, #1cb0f6, #1185ba);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .unit-header.unit-2 { background: linear-gradient(135deg, #ce82ff, #9b51e0); }
+  .unit-header.unit-3 { background: linear-gradient(135deg, #ff9600, #e07a00); }
+  .unit-header.unit-4 { background: linear-gradient(135deg, #58cc02, #46a302); }
+  .unit-title { font-size: 1.05rem; font-weight: 800; }
+  .unit-sub { font-size: 0.82rem; opacity: 0.92; margin-top: 2px; }
+
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .lesson-node {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .lesson-node:hover { transform: translateY(-2px); border-color: var(--secondary); }
+  .lesson-node.completed { border-color: var(--primary); background: #f4ffeb; }
+  .lesson-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #eef2f6;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .lesson-node.completed .lesson-badge { background: var(--primary); color: #fff; }
+  .lesson-name { font-weight: 800; font-size: 0.98rem; margin-bottom: 4px; }
+  .lesson-desc { font-size: 0.8rem; color: var(--text-light); line-height: 1.38; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .concept-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 10px;
+  }
+  .source-tag {
+    display: inline-block;
+    background: #e8f5fe;
+    color: var(--secondary-dark);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .concept-title { font-size: 1.28rem; font-weight: 800; margin-bottom: 12px; color: #222; }
+  .concept-body { font-size: 0.97rem; line-height: 1.65; color: #333; }
+  .concept-body ul { padding-left: 20px; margin-top: 8px; }
+  .concept-body li { margin-bottom: 6px; }
+  .hl { background: #fff59d; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+  .ul { text-decoration: underline; text-decoration-color: var(--secondary); text-decoration-thickness: 2px; font-weight: 700; }
+  .card-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; gap: 10px; }
+
+  .progress-wrap { background: #e5e5e5; height: 14px; border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { background: var(--primary); height: 100%; width: 0%; transition: width 0.3s ease; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; color: var(--text-light); flex-wrap: wrap; gap: 6px; }
+  .imp-badge { padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; }
+  .imp-top { background: #ffeaa7; color: #b7791f; }
+  .imp-high { background: #bee3f8; color: #2b6cb0; }
+  .imp-mid { background: #e2e8f0; color: #4a5568; }
+  .type-badge { padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; background: #f3e8ff; color: #6b21a8; }
+
+  .q-prompt { font-size: 1.18rem; font-weight: 800; margin-bottom: 18px; line-height: 1.5; }
+  .hint-pill {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  input.short-input {
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    transition: border-color 0.15s;
+  }
+  input.short-input:focus { outline: none; border-color: var(--secondary); }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 16px;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.ok { background: #d7ffb8; border: 2px solid var(--primary); color: #255800; }
+  .feedback-box.no { background: #ffdfe0; border: 2px solid var(--danger); color: #8a1111; }
+  .fb-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+  .fb-detail { font-size: 0.92rem; line-height: 1.55; }
+  .ai-breakdown { background: rgba(255,255,255,0.82); padding: 10px 12px; border-radius: 10px; margin-top: 8px; font-size: 0.88rem; }
+
+  /* Collapsible Study Memo at Bottom of Question/Explanation Card */
+  .memo-section {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--border);
+  }
+  .memo-toggle-btn {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #475569;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .memo-toggle-btn:hover { background: #eef2f6; }
+  .memo-drawer {
+    display: none;
+    margin-top: 10px;
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .memo-drawer.open { display: block; }
+  .memo-textarea {
+    width: 100%;
+    min-height: 75px;
+    border: 1.5px solid #fcd34d;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.9rem;
+    background: #fff;
+    resize: vertical;
+  }
+  .memo-textarea:focus { outline: none; border-color: #f59e0b; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 20px; max-width: 620px; width: 100%;
+    max-height: 85vh; overflow-y: auto; padding: 22px;
+  }
+  .wrong-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .wrong-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="goHome()">🍸 음료학 실무 기말 마스터 <span class="ver-tag">칵테일 40종 단답형 전용 (한국어 입력 가능 · 영어 선택)</span></div>
+  <div class="stats-bar">
+    <div class="stat-item stat-hearts">❤️ <span id="ui-hearts">5</span> <button class="btn-heart-mini" onclick="refillHearts()">+충전</button></div>
+    <div class="stat-item stat-xp">⚡ <span id="ui-xp">0</span> XP</div>
+    <div class="stat-item stat-lvl">🏆 Lv.<span id="ui-lvl">1</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME SCREEN -->
+  <div id="screen-home" class="screen active">
+    <div class="controls-card">
+      <div class="controls-row">
+        <div>
+          <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px;">📌 실습 칵테일 40종 핵심 단답형 (칵테일명 · 제조기법 · 대표 술 · 리큐르만 출제)</div>
+          <div class="filter-group" id="importance-filters">
+            <button class="chip active" data-imp="all" onclick="setImpFilter('all')">전체 필수 범위</button>
+            <button class="chip" data-imp="top" onclick="setImpFilter('top')">⭐ 최상 (형광펜·밑줄)</button>
+            <button class="chip" data-imp="high" onclick="setImpFilter('high')">🔷 상 (핵심 개념·원리)</button>
+            <button class="chip" data-imp="mid" onclick="setImpFilter('mid')">◽ 중 (일반 본문·유래)</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls-row" style="padding-top:8px; border-top:1px solid var(--border);">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action btn-purple" onclick="openMockSetupModal()">🎲 실전 모의고사 모드 (<span id="mock-pool-count">320+</span>문항 풀)</button>
+          <button class="btn-action btn-danger" onclick="startWrongNoteDungeon()">📕 오답 집중 복습 (<span id="wrong-count">0</span>)</button>
+          <button class="btn-action btn-outline" onclick="openWrongModal()">📋 오답노트 & 내 메모</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="chip" onclick="openSettingsModal()">⚙️ AI 의미채점·백업</button>
+          <button class="chip" onclick="refillHearts()">💖 하트 충전</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dungeon-container"></div>
+  </div>
+
+  <!-- CONCEPT CARD SCREEN (5 CARDS PER LESSON) -->
+  <div id="screen-cards" class="screen">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <button class="chip" onclick="goHome()">← 홈으로</button>
+      <span id="card-step-text" style="font-weight:800; color:var(--text-light); font-size:0.9rem;">개념 카드 1 / 5</span>
+    </div>
+    <div class="concept-box">
+      <div class="source-tag" id="card-source">출처</div>
+      <div class="concept-title" id="card-title">제목</div>
+      <div class="concept-body" id="card-body">내용</div>
+      <div class="card-nav">
+        <button class="btn-action btn-outline" id="btn-card-prev" onclick="prevCard()">이전</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-action btn-outline" id="btn-card-skip" onclick="startQuizFromCards()">건너뛰기</button>
+          <button class="btn-action" id="btn-card-next" onclick="nextCard()">다음 카드</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN (100% SHORT-ANSWER KEYWORD MODE) -->
+  <div id="screen-quiz" class="screen">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+      <button class="chip" onclick="goHome()">✕</button>
+      <div class="progress-wrap" style="flex:1; margin-bottom:0;">
+        <div class="progress-fill" id="quiz-progress"></div>
+      </div>
+      <span id="quiz-counter" style="font-weight:800; font-size:0.88rem;">1/12</span>
+      <button class="btn-heart-mini" onclick="refillHearts()" title="문제 도중 하트 즉시 충전">💖 충전</button>
+    </div>
+
+    <div class="concept-box">
+      <div class="q-meta">
+        <span id="q-source-tag">출처</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="type-badge">단어 키워드 단답형</span>
+          <span id="q-imp-badge" class="imp-badge imp-top">⭐ 최상</span>
+        </div>
+      </div>
+      <div class="q-prompt" id="q-prompt">문제 텍스트</div>
+      <div id="q-hint-area"></div>
+      <div id="q-interactive-area"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="fb-title" id="fb-title">정답입니다!</div>
+        <div class="fb-detail" id="fb-detail"></div>
+      </div>
+
+      <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+        <button class="btn-action" id="btn-submit-answer" onclick="checkCurrentAnswer()">정답 확인 (Enter)</button>
+        <button class="btn-action btn-secondary" id="btn-next-question" style="display:none;" onclick="nextQuestion()">다음 문제 →</button>
+      </div>
+
+      <!-- COLLAPSIBLE STUDY MEMO AT BOTTOM OF QUESTION/EXPLANATION CARD -->
+      <div class="memo-section">
+        <button type="button" class="memo-toggle-btn" id="btn-toggle-memo" onclick="toggleStudyMemo()">
+          📝 학습 메모 열기 <span id="memo-saved-indicator" style="color:var(--primary-dark); font-size:0.78rem;"></span>
+        </button>
+        <div class="memo-drawer" id="memo-drawer">
+          <div style="font-size:0.8rem; font-weight:700; color:#92400e; margin-bottom:6px;">💡 이 문제에 대한 나만의 암기 팁·철자 주의점을 적어두세요 (자동 저장)</div>
+          <textarea class="memo-textarea" id="memo-textarea" placeholder="예: 네그로니=진(Build), 불바디에=버번(Stir) / 전통주 중 고창만 Stir!" oninput="saveCurrentMemo()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- MOCK EXAM SETUP MODAL -->
+<div class="modal-bg" id="modal-mock">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-size:1.15rem; font-weight:800;">🎲 실전 모의고사 랜덤 출제 설정</h3>
+      <button class="chip" onclick="closeModal('modal-mock')">닫기</button>
+    </div>
+    <p style="font-size:0.88rem; color:var(--text-light); line-height:1.55; margin-bottom:14px;">
+      전체 강의안과 교수님 강조 포인트에서 생성한 <b>총 <span id="modal-total-pool">320</span>문항</b> 단어 키워드 단답형 문제은행에서 중복 없이 무작위로 출제합니다!
+    </p>
+    <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px;">출제 문항 수 선택:</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+      <button class="btn-action btn-secondary" onclick="startMockExam(15)">15문항 (미니 모의)</button>
+      <button class="btn-action" onclick="startMockExam(30)">30문항 (실전 기말형)</button>
+      <button class="btn-action btn-purple" onclick="startMockExam(50)">50문항 (고강도 특훈)</button>
+      <button class="btn-action btn-danger" onclick="startMockExam(100)">100문항 (마라톤 완주)</button>
+    </div>
+  </div>
+</div>
+
+<!-- WRONG NOTE & MEMO MODAL -->
+<div class="modal-bg" id="modal-wrong">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-size:1.15rem; font-weight:800;">📕 오답노트 & 저장된 학습 메모</h3>
+      <button class="chip" onclick="closeModal('modal-wrong')">닫기</button>
+    </div>
+    <div id="wrong-list-body"></div>
+  </div>
+</div>
+
+<!-- SETTINGS / BACKUP MODAL -->
+<div class="modal-bg" id="modal-settings">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-size:1.15rem; font-weight:800;">⚙️ AI 의미 채점 및 학습 백업 설정</h3>
+      <button class="chip" onclick="closeModal('modal-settings')">닫기</button>
+    </div>
+    <p style="font-size:0.86rem; color:var(--text-light); line-height:1.5; margin-bottom:10px;">
+      Gemini API 키를 입력하면 단답·서술형 입력 시 동의어·문맥까지 AI가 판별하여 <b>[맞은 핵심 / 빠진 핵심 / 모범답안]</b>을 보여줍니다. API 키가 없거나 오프라인일 때는 내장된 <b>다중 동의어·핵심 키워드 의미 채점 엔진</b>이 자동 채점합니다.
+    </p>
+    <input type="password" id="api-key-input" placeholder="선택사항: Gemini API Key 입력 (AIza...)" style="width:100%; padding:10px; border:2px solid var(--border); border-radius:10px; margin-bottom:12px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+      <button class="btn-action" onclick="saveApiKey()">API 키 저장</button>
+      <button class="btn-action btn-secondary" onclick="exportProgress()">💾 진행상황·메모 JSON 백업</button>
+      <button class="btn-action btn-outline" onclick="resetAllProgress()">🗑️ 기록 초기화</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const UNITS = [{"id": "u1", "title": "Unit 1. 증류주 5대 기주 베이스 칵테일 (위스키 · 럼 · 보드카 · 진 · 브랜디 · 데킬라)", "sub": "칵테일 이름 · 제조기법 · 대표 술 · 리큐르 4대 핵심 요소 단답형 집중 훈련", "color": ""}, {"id": "u2", "title": "Unit 2. 한국 전통주 & 리큐르 중심 · 와인 · 무알코올 칵테일", "sub": "전통주 5종(힐링·진도·풋사랑·금산·고창) & B-52·준 벅·그래스호퍼·롱아일랜드 아이스티·키르", "color": "unit-2"}];
+const LESSONS = [{"id": "l1", "unit": "u1", "title": "1. 위스키 베이스 6종 (버번 5종 · 스카치 1종)", "desc": "맨해튼, 올드 패션드, 위스키 사워, 뉴욕, 불바디에, 러스티 네일 (18문항)", "cards": [{"source": "기주별 총정리표 · p.1", "title": "1) 버번 위스키 Stir 2종 (맨해튼 · 불바디에)", "body": "<ul><li><b>4. Manhattan (맨해튼):</b> <span class='hl'>Stir</span> / 버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스</li><li><b>37. Boulevardier (불바디에):</b> <span class='hl'>Stir</span> / 버번 위스키 + 스위트 베르무트 + 캄파리</li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "2) 버번 위스키 Build & Shake 3종", "body": "<ul><li><b>5. Old Fashioned (올드 패션드):</b> <span class='hl'>Build</span> / 버번 위스키 + 앙고스투라 비터스</li><li><b>9. Whiskey Sour (위스키 사워):</b> <span class='hl'>Shake + Build</span> / 버번 위스키</li><li><b>10. New York (뉴욕):</b> <span class='hl'>Shake</span> / 버번 위스키</li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "3) 스카치 위스키 1종 (러스티 네일)", "body": "<ul><li><b>6. Rusty Nail (러스티 네일):</b> <span class='hl'>Build</span> / <b>스카치 위스키</b> + <b>드람뷔(Drambuie)</b></li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "4) 핵심 암기 포인트 ①: 버번 vs 스카치 구분", "body": "<ul><li>위스키 베이스 6종 중 <b>러스티 네일(6번)만 스카치 위스키</b>이며, 나머지 5종은 모두 <b>버번 위스키</b>입니다!</li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "5) 핵심 암기 포인트 ②: Stir vs Build 구분", "body": "<ul><li><b>Stir (2종):</b> 맨해튼, 불바디에 (둘 다 스위트 베르무트 포함!)</li><li><b>Build (2종):</b> 올드 패션드, 러스티 네일 / <b>Shake계열 (2종):</b> 위스키 사워(Shake+Build), 뉴욕(Shake)</li></ul>"}], "questions": [{"imp": "top", "source": "실습 4번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '맨해튼 (Manhattan)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스", "exp": "'맨해튼 (Manhattan)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스]입니다."}, {"imp": "top", "source": "실습 4번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '맨해튼 (Manhattan)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스"], "requiredKeywords": ["버번", "베르무트", "비터스"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'맨해튼 (Manhattan)'에는 [버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스]가 들어갑니다."}, {"imp": "top", "source": "실습 4번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["맨해튼", "Manhattan"], "hint": "실습 4번 · 위스키 계열", "exp": "정답 칵테일은 '맨해튼 (Manhattan)'입니다."}, {"imp": "top", "source": "실습 5번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '올드 패션드 (Old Fashioned)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 버번 위스키 + 앙고스투라 비터스", "exp": "'올드 패션드 (Old Fashioned)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [버번 위스키 + 앙고스투라 비터스]입니다."}, {"imp": "top", "source": "실습 5번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '올드 패션드 (Old Fashioned)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키 + 앙고스투라 비터스"], "requiredKeywords": ["버번", "비터스"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'올드 패션드 (Old Fashioned)'에는 [버번 위스키 + 앙고스투라 비터스]가 들어갑니다."}, {"imp": "top", "source": "실습 5번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [버번 위스키 + 앙고스투라 비터스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["올드 패션드", "Old Fashioned", "OldFashioned", "올드패션드"], "hint": "실습 5번 · 위스키 계열", "exp": "정답 칵테일은 '올드 패션드 (Old Fashioned)'입니다."}, {"imp": "top", "source": "실습 9번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '위스키 사워 (Whiskey Sour)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["셰이크 플러스 빌드", "흔들기 후 직접 넣기", "셰이크 빌드", "쉐이크 빌드", "Shake + Build", "Shake+Build", "Shake Build"], "hint": "대표 주류·리큐르: 버번 위스키", "exp": "'위스키 사워 (Whiskey Sour)'의 조주 기법은 Shake + Build(셰이크 플러스 빌드)이며, 들어가는 주류·리큐르는 [버번 위스키]입니다."}, {"imp": "top", "source": "실습 9번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '위스키 사워 (Whiskey Sour)' (Shake + Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키", "버번 위스키", "버번"], "requiredKeywords": ["버번"], "hint": "조주 기법: Shake + Build (셰이크 플러스 빌드)", "exp": "'위스키 사워 (Whiskey Sour)'에는 [버번 위스키]가 들어갑니다."}, {"imp": "top", "source": "실습 9번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Shake + Build'이고 들어가는 대표 술·리큐르가 [버번 위스키]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["위스키 사워", "Whiskey Sour", "WhiskeySour", "위스키사워"], "hint": "실습 9번 · 위스키 계열", "exp": "정답 칵테일은 '위스키 사워 (Whiskey Sour)'입니다."}, {"imp": "top", "source": "실습 10번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '뉴욕 (New York)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 버번 위스키", "exp": "'뉴욕 (New York)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [버번 위스키]입니다."}, {"imp": "top", "source": "실습 10번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '뉴욕 (New York)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키", "버번 위스키", "버번"], "requiredKeywords": ["버번"], "hint": "조주 기법: Shake (흔들기)", "exp": "'뉴욕 (New York)'에는 [버번 위스키]가 들어갑니다."}, {"imp": "top", "source": "실습 10번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [버번 위스키]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["뉴욕", "New York", "NewYork"], "hint": "실습 10번 · 위스키 계열", "exp": "정답 칵테일은 '뉴욕 (New York)'입니다."}, {"imp": "top", "source": "실습 37번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '불바디에 (Boulevardier)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 버번 위스키 + 스위트 베르무트 + 캄파리", "exp": "'불바디에 (Boulevardier)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [버번 위스키 + 스위트 베르무트 + 캄파리]입니다."}, {"imp": "top", "source": "실습 37번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '불바디에 (Boulevardier)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키 + 스위트 베르무트 + 캄파리"], "requiredKeywords": ["버번", "베르무트", "캄파리"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'불바디에 (Boulevardier)'에는 [버번 위스키 + 스위트 베르무트 + 캄파리]가 들어갑니다."}, {"imp": "top", "source": "실습 37번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [버번 위스키 + 스위트 베르무트 + 캄파리]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["불바디에", "Boulevardier"], "hint": "실습 37번 · 위스키 계열", "exp": "정답 칵테일은 '불바디에 (Boulevardier)'입니다."}, {"imp": "top", "source": "실습 6번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '러스티 네일 (Rusty Nail)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 스카치 위스키 + 드람뷔", "exp": "'러스티 네일 (Rusty Nail)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [스카치 위스키 + 드람뷔]입니다."}, {"imp": "top", "source": "실습 6번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '러스티 네일 (Rusty Nail)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["스카치 위스키 + 드람뷔"], "requiredKeywords": ["스카치", "드람뷔"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'러스티 네일 (Rusty Nail)'에는 [스카치 위스키 + 드람뷔]가 들어갑니다."}, {"imp": "top", "source": "실습 6번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [스카치 위스키 + 드람뷔]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["러스티 네일", "Rusty Nail", "RustyNail", "러스티네일"], "hint": "실습 6번 · 위스키 계열", "exp": "정답 칵테일은 '러스티 네일 (Rusty Nail)'입니다."}]}, {"id": "l2", "unit": "u1", "title": "2. 럼(Rum) 베이스 7종 (Shake · Build · Blending)", "desc": "다이키리, 바카디, 쿠바 리브레, 피나 콜라다, 마이 타이, 블루 하와이안, 바카디 칵테일 (21문항)", "cards": [{"source": "기주별 총정리표 · p.1", "title": "1) 럼 Shake 3종 (다이키리 · 바카디 · 바카디 칵테일)", "body": "<ul><li><b>11. Daiquiri (다이키리):</b> <span class='hl'>Shake</span> / 라이트 럼</li><li><b>13. Bacardi (바카디):</b> <span class='hl'>Shake</span> / 바카디 럼 화이트</li><li><b>39. Bacardi Cocktail (바카디 칵테일):</b> <span class='hl'>Shake</span> / 바카디 럼 화이트</li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "2) 럼 Build 1종 (쿠바 리브레)", "body": "<ul><li><b>17. Cuba Libre (쿠바 리브레):</b> <span class='hl'>Build</span> / 럼 (+콜라)</li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "3) 럼 Blending 3형제 (피나 콜라다 · 마이 타이 · 블루 하와이안)", "body": "<ul><li><b>26. Piña Colada (피나 콜라다):</b> <span class='hl'>Blending</span> / 럼</li><li><b>27. Mai Tai (마이 타이):</b> <span class='hl'>Blending</span> / 럼 + <b>트리플 섹</b></li><li><b>28. Blue Hawaiian (블루 하와이안):</b> <span class='hl'>Blending</span> / 럼 + <b>블루 큐라소 + 코코넛 럼(말리부)</b></li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "4) 핵심 암기 포인트 ①: Blending 기법 = 모두 럼!", "body": "<ul><li>알코올 칵테일 중 <b>Blending</b> 기법을 쓰는 3종(피나 콜라다, 마이 타이, 블루 하와이안)은 <b>전부 럼 베이스</b>입니다.</li></ul>"}, {"source": "기주별 총정리표 · p.1", "title": "5) 핵심 암기 포인트 ②: 리큐르 유무 구분", "body": "<ul><li><b>리큐르 없음:</b> 다이키리, 바카디, 쿠바 리브레, 피나 콜라다</li><li><b>리큐르 추가:</b> 마이 타이(+트리플 섹), 블루 하와이안(+블루 큐라소·코코넛 럼)</li></ul>"}], "questions": [{"imp": "top", "source": "실습 11번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '다이키리 (Daiquiri)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 라이트 럼", "exp": "'다이키리 (Daiquiri)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [라이트 럼]입니다."}, {"imp": "top", "source": "실습 11번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '다이키리 (Daiquiri)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["라이트 럼", "라이트 럼", "럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Shake (흔들기)", "exp": "'다이키리 (Daiquiri)'에는 [라이트 럼]가 들어갑니다."}, {"imp": "top", "source": "실습 11번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [라이트 럼]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["다이키리", "Daiquiri"], "hint": "실습 11번 · 럼 계열", "exp": "정답 칵테일은 '다이키리 (Daiquiri)'입니다."}, {"imp": "top", "source": "실습 13번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '바카디 (Bacardi)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 바카디 럼 화이트", "exp": "'바카디 (Bacardi)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [바카디 럼 화이트]입니다."}, {"imp": "top", "source": "실습 13번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '바카디 (Bacardi)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["바카디 럼 화이트", "바카디 럼 화이트", "화이트 럼", "럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Shake (흔들기)", "exp": "'바카디 (Bacardi)'에는 [바카디 럼 화이트]가 들어갑니다."}, {"imp": "top", "source": "실습 13번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [바카디 럼 화이트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["바카디", "Bacardi"], "hint": "실습 13번 · 럼 계열", "exp": "정답 칵테일은 '바카디 (Bacardi)'입니다."}, {"imp": "top", "source": "실습 17번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '쿠바 리브레 (Cuba Libre)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 럼", "exp": "'쿠바 리브레 (Cuba Libre)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [럼]입니다."}, {"imp": "top", "source": "실습 17번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '쿠바 리브레 (Cuba Libre)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼", "럼", "화이트 럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'쿠바 리브레 (Cuba Libre)'에는 [럼]가 들어갑니다."}, {"imp": "top", "source": "실습 17번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [럼]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["쿠바 리브레", "Cuba Libre", "CubaLibre", "쿠바리브레"], "hint": "실습 17번 · 럼 계열", "exp": "정답 칵테일은 '쿠바 리브레 (Cuba Libre)'입니다."}, {"imp": "top", "source": "실습 26번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '피나 콜라다 (Piña Colada)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 럼", "exp": "'피나 콜라다 (Piña Colada)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [럼]입니다."}, {"imp": "top", "source": "실습 26번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '피나 콜라다 (Piña Colada)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼", "럼", "화이트 럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'피나 콜라다 (Piña Colada)'에는 [럼]가 들어갑니다."}, {"imp": "top", "source": "실습 26번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [럼]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["피나 콜라다", "Piña Colada", "PiñaColada", "피나콜라다", "Pina Colada"], "hint": "실습 26번 · 럼 계열", "exp": "정답 칵테일은 '피나 콜라다 (Piña Colada)'입니다."}, {"imp": "top", "source": "실습 27번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '마이 타이 (Mai Tai)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 럼 + 트리플 섹", "exp": "'마이 타이 (Mai Tai)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [럼 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 27번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '마이 타이 (Mai Tai)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼 + 트리플 섹"], "requiredKeywords": ["럼", "트리플 섹"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'마이 타이 (Mai Tai)'에는 [럼 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 27번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [럼 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["마이 타이", "Mai Tai", "MaiTai", "마이타이"], "hint": "실습 27번 · 럼 계열", "exp": "정답 칵테일은 '마이 타이 (Mai Tai)'입니다."}, {"imp": "top", "source": "실습 28번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '블루 하와이안 (Blue Hawaiian)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 럼 + 블루 큐라소 + 코코넛 럼(말리부)", "exp": "'블루 하와이안 (Blue Hawaiian)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [럼 + 블루 큐라소 + 코코넛 럼(말리부)]입니다."}, {"imp": "top", "source": "실습 28번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '블루 하와이안 (Blue Hawaiian)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼 + 블루 큐라소 + 코코넛 럼(말리부)"], "requiredKeywords": ["럼", "블루 큐라소"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'블루 하와이안 (Blue Hawaiian)'에는 [럼 + 블루 큐라소 + 코코넛 럼(말리부)]가 들어갑니다."}, {"imp": "top", "source": "실습 28번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [럼 + 블루 큐라소 + 코코넛 럼(말리부)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["블루 하와이안", "Blue Hawaiian", "BlueHawaiian", "블루하와이안"], "hint": "실습 28번 · 럼 계열", "exp": "정답 칵테일은 '블루 하와이안 (Blue Hawaiian)'입니다."}, {"imp": "top", "source": "실습 39번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '바카디 칵테일 (Bacardi Cocktail)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 바카디 럼 화이트", "exp": "'바카디 칵테일 (Bacardi Cocktail)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [바카디 럼 화이트]입니다."}, {"imp": "top", "source": "실습 39번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '바카디 칵테일 (Bacardi Cocktail)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["바카디 럼 화이트", "바카디 럼 화이트", "화이트 럼", "럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Shake (흔들기)", "exp": "'바카디 칵테일 (Bacardi Cocktail)'에는 [바카디 럼 화이트]가 들어갑니다."}, {"imp": "top", "source": "실습 39번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [바카디 럼 화이트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["바카디 칵테일", "Bacardi Cocktail", "BacardiCocktail", "바카디칵테일"], "hint": "실습 39번 · 럼 계열", "exp": "정답 칵테일은 '바카디 칵테일 (Bacardi Cocktail)'입니다."}]}, {"id": "l3", "unit": "u1", "title": "3. 보드카(Vodka) 베이스 5종 (Build · Shake)", "desc": "블랙 러시안, 애플 마티니, 코스모폴리탄, 시 브리즈, 모스코 뮬 (15문항)", "cards": [{"source": "기주별 총정리표 · p.1~2", "title": "1) 보드카 Build 3종", "body": "<ul><li><b>7. Black Russian (블랙 러시안):</b> <span class='hl'>Build</span> / 보드카 + <b>깔루아</b></li><li><b>18. Sea Breeze (시 브리즈):</b> <span class='hl'>Build</span> / 보드카</li><li><b>22. Moscow Mule (모스코 뮬):</b> <span class='hl'>Build</span> / 보드카</li></ul>"}, {"source": "기주별 총정리표 · p.1~2", "title": "2) 보드카 Shake 2종", "body": "<ul><li><b>15. Apple Martini (애플 마티니):</b> <span class='hl'>Shake</span> / 보드카 + <b>애플 퍼커</b></li><li><b>16. Cosmopolitan (코스모폴리탄):</b> <span class='hl'>Shake</span> / 보드카 + <b>트리플 섹</b></li></ul>"}, {"source": "기주별 총정리표 · p.1~2", "title": "3) 핵심 암기 포인트 ①: 리큐르 짝짓기", "body": "<ul><li><b>블랙 러시안</b> = 깔루아 / <b>애플 마티니</b> = 애플 퍼커 / <b>코스모폴리탄</b> = 트리플 섹</li></ul>"}, {"source": "기주별 총정리표 · p.1~2", "title": "4) 핵심 암기 포인트 ②: 보드카 단독 기주 2종", "body": "<ul><li><b>시 브리즈(18번)</b>와 <b>모스코 뮬(22번)</b>은 별도 리큐르 없이 보드카 단독 기주 + Build입니다.</li></ul>"}, {"source": "기주별 총정리표 · p.1~2", "title": "5) 전체 5종 한눈에 복습", "body": "<ul><li>Build(3): 블랙 러시안, 시 브리즈, 모스코 뮬 / Shake(2): 애플 마티니, 코스모폴리탄</li></ul>"}], "questions": [{"imp": "top", "source": "실습 7번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '블랙 러시안 (Black Russian)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 보드카 + 깔루아", "exp": "'블랙 러시안 (Black Russian)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [보드카 + 깔루아]입니다."}, {"imp": "top", "source": "실습 7번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '블랙 러시안 (Black Russian)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카 + 깔루아", "보드카 칼루아"], "requiredKeywords": ["보드카", "깔루아"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'블랙 러시안 (Black Russian)'에는 [보드카 + 깔루아]가 들어갑니다."}, {"imp": "top", "source": "실습 7번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [보드카 + 깔루아]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["블랙 러시안", "Black Russian", "BlackRussian", "블랙러시안"], "hint": "실습 7번 · 보드카 계열", "exp": "정답 칵테일은 '블랙 러시안 (Black Russian)'입니다."}, {"imp": "top", "source": "실습 15번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '애플 마티니 (Apple Martini)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 보드카 + 애플 퍼커", "exp": "'애플 마티니 (Apple Martini)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [보드카 + 애플 퍼커]입니다."}, {"imp": "top", "source": "실습 15번 · 기주별 총정리표 · p.1", "prompt": "칵테일 '애플 마티니 (Apple Martini)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카 + 애플 퍼커"], "requiredKeywords": ["보드카", "애플 퍼커"], "hint": "조주 기법: Shake (흔들기)", "exp": "'애플 마티니 (Apple Martini)'에는 [보드카 + 애플 퍼커]가 들어갑니다."}, {"imp": "top", "source": "실습 15번 · 기주별 총정리표 · p.1", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [보드카 + 애플 퍼커]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["애플 마티니", "Apple Martini", "AppleMartini", "애플마티니"], "hint": "실습 15번 · 보드카 계열", "exp": "정답 칵테일은 '애플 마티니 (Apple Martini)'입니다."}, {"imp": "top", "source": "실습 16번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '코스모폴리탄 (Cosmopolitan)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 보드카 + 트리플 섹", "exp": "'코스모폴리탄 (Cosmopolitan)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [보드카 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 16번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '코스모폴리탄 (Cosmopolitan)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카 + 트리플 섹"], "requiredKeywords": ["보드카", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'코스모폴리탄 (Cosmopolitan)'에는 [보드카 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 16번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [보드카 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["코스모폴리탄", "Cosmopolitan"], "hint": "실습 16번 · 보드카 계열", "exp": "정답 칵테일은 '코스모폴리탄 (Cosmopolitan)'입니다."}, {"imp": "top", "source": "실습 18번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '시 브리즈 (Sea Breeze)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 보드카", "exp": "'시 브리즈 (Sea Breeze)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [보드카]입니다."}, {"imp": "top", "source": "실습 18번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '시 브리즈 (Sea Breeze)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카", "보드카"], "requiredKeywords": ["보드카"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'시 브리즈 (Sea Breeze)'에는 [보드카]가 들어갑니다."}, {"imp": "top", "source": "실습 18번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [보드카]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["시 브리즈", "Sea Breeze", "SeaBreeze", "시브리즈"], "hint": "실습 18번 · 보드카 계열", "exp": "정답 칵테일은 '시 브리즈 (Sea Breeze)'입니다."}, {"imp": "top", "source": "실습 22번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '모스코 뮬 (Moscow Mule)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 보드카", "exp": "'모스코 뮬 (Moscow Mule)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [보드카]입니다."}, {"imp": "top", "source": "실습 22번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '모스코 뮬 (Moscow Mule)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카", "보드카"], "requiredKeywords": ["보드카"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'모스코 뮬 (Moscow Mule)'에는 [보드카]가 들어갑니다."}, {"imp": "top", "source": "실습 22번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [보드카]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["모스코 뮬", "Moscow Mule", "MoscowMule", "모스코뮬"], "hint": "실습 22번 · 보드카 계열", "exp": "정답 칵테일은 '모스코 뮬 (Moscow Mule)'입니다."}]}, {"id": "l4", "unit": "u1", "title": "4. 드라이 진(Dry Gin) 베이스 5종", "desc": "드라이 마티니, 싱가포르 슬링, 네그로니, 애프리콧, 진 피즈 (15문항)", "cards": [{"source": "기주별 총정리표 · p.2", "title": "1) 진 Stir & Build 2종", "body": "<ul><li><b>3. Dry Martini (드라이 마티니):</b> <span class='hl'>Stir</span> / 드라이 진 + <b>드라이 베르무트</b></li><li><b>19. Negroni (네그로니):</b> <span class='hl'>Build</span> / 드라이 진 + <b>스위트 베르무트 + 캄파리</b></li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "2) 진 Shake + Build 2종 (싱가포르 슬링 · 진 피즈)", "body": "<ul><li><b>16-2. Singapore Sling (싱가포르 슬링):</b> <span class='hl'>Shake + Build</span> / 드라이 진 + <b>체리 브랜디</b></li><li><b>34. Gin Fizz (진 피즈):</b> <span class='hl'>Shake + Build</span> / 드라이 진</li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "3) 진 Shake 1종 (애프리콧)", "body": "<ul><li><b>23. Apricot (애프리콧):</b> <span class='hl'>Shake</span> / 드라이 진 + <b>애프리콧 브랜디</b></li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "4) 핵심 암기 포인트 ①: 네그로니 vs 불바디에", "body": "<ul><li><b>네그로니:</b> 드라이 진 (Build) / <b>불바디에:</b> 버번 위스키 (Stir) — 둘 다 스위트 베르무트+캄파리!</li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "5) 핵심 암기 포인트 ②: Shake+Build 3대장 중 2개가 진!", "body": "<ul><li>전체 40종 중 <b>Shake + Build</b>는 딱 3종: <b>위스키 사워(버번), 싱가포르 슬링(진), 진 피즈(진)</b>!</li></ul>"}], "questions": [{"imp": "top", "source": "실습 3번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '드라이 마티니 (Dry Martini)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 드라이 진 + 드라이 베르무트", "exp": "'드라이 마티니 (Dry Martini)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [드라이 진 + 드라이 베르무트]입니다."}, {"imp": "top", "source": "실습 3번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '드라이 마티니 (Dry Martini)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 드라이 베르무트"], "requiredKeywords": ["진", "베르무트"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'드라이 마티니 (Dry Martini)'에는 [드라이 진 + 드라이 베르무트]가 들어갑니다."}, {"imp": "top", "source": "실습 3번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [드라이 진 + 드라이 베르무트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["드라이 마티니", "Dry Martini", "DryMartini", "드라이마티니"], "hint": "실습 3번 · 진 계열", "exp": "정답 칵테일은 '드라이 마티니 (Dry Martini)'입니다."}, {"imp": "top", "source": "실습 16-2번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '싱가포르 슬링 (Singapore Sling)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["셰이크 플러스 빌드", "흔들기 후 직접 넣기", "셰이크 빌드", "쉐이크 빌드", "Shake + Build", "Shake+Build", "Shake Build"], "hint": "대표 주류·리큐르: 드라이 진 + 체리 브랜디", "exp": "'싱가포르 슬링 (Singapore Sling)'의 조주 기법은 Shake + Build(셰이크 플러스 빌드)이며, 들어가는 주류·리큐르는 [드라이 진 + 체리 브랜디]입니다."}, {"imp": "top", "source": "실습 16-2번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '싱가포르 슬링 (Singapore Sling)' (Shake + Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 체리 브랜디"], "requiredKeywords": ["진", "체리 브랜디"], "hint": "조주 기법: Shake + Build (셰이크 플러스 빌드)", "exp": "'싱가포르 슬링 (Singapore Sling)'에는 [드라이 진 + 체리 브랜디]가 들어갑니다."}, {"imp": "top", "source": "실습 16-2번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake + Build'이고 들어가는 대표 술·리큐르가 [드라이 진 + 체리 브랜디]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["싱가포르 슬링", "Singapore Sling", "SingaporeSling", "싱가포르슬링"], "hint": "실습 16-2번 · 진 계열", "exp": "정답 칵테일은 '싱가포르 슬링 (Singapore Sling)'입니다."}, {"imp": "top", "source": "실습 19번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '네그로니 (Negroni)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 드라이 진 + 스위트 베르무트 + 캄파리", "exp": "'네그로니 (Negroni)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [드라이 진 + 스위트 베르무트 + 캄파리]입니다."}, {"imp": "top", "source": "실습 19번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '네그로니 (Negroni)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 스위트 베르무트 + 캄파리"], "requiredKeywords": ["진", "베르무트", "캄파리"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'네그로니 (Negroni)'에는 [드라이 진 + 스위트 베르무트 + 캄파리]가 들어갑니다."}, {"imp": "top", "source": "실습 19번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [드라이 진 + 스위트 베르무트 + 캄파리]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["네그로니", "Negroni"], "hint": "실습 19번 · 진 계열", "exp": "정답 칵테일은 '네그로니 (Negroni)'입니다."}, {"imp": "top", "source": "실습 23번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '애프리콧 (Apricot)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 드라이 진 + 애프리콧 브랜디", "exp": "'애프리콧 (Apricot)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [드라이 진 + 애프리콧 브랜디]입니다."}, {"imp": "top", "source": "실습 23번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '애프리콧 (Apricot)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 애프리콧 브랜디", "드라이 진 아프리코트 브랜디"], "requiredKeywords": ["진", "애프리콧"], "hint": "조주 기법: Shake (흔들기)", "exp": "'애프리콧 (Apricot)'에는 [드라이 진 + 애프리콧 브랜디]가 들어갑니다."}, {"imp": "top", "source": "실습 23번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [드라이 진 + 애프리콧 브랜디]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["애프리콧", "Apricot"], "hint": "실습 23번 · 진 계열", "exp": "정답 칵테일은 '애프리콧 (Apricot)'입니다."}, {"imp": "top", "source": "실습 34번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '진 피즈 (Gin Fizz)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["셰이크 플러스 빌드", "흔들기 후 직접 넣기", "셰이크 빌드", "쉐이크 빌드", "Shake + Build", "Shake+Build", "Shake Build"], "hint": "대표 주류·리큐르: 드라이 진", "exp": "'진 피즈 (Gin Fizz)'의 조주 기법은 Shake + Build(셰이크 플러스 빌드)이며, 들어가는 주류·리큐르는 [드라이 진]입니다."}, {"imp": "top", "source": "실습 34번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '진 피즈 (Gin Fizz)' (Shake + Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진", "드라이 진", "진"], "requiredKeywords": ["진"], "hint": "조주 기법: Shake + Build (셰이크 플러스 빌드)", "exp": "'진 피즈 (Gin Fizz)'에는 [드라이 진]가 들어갑니다."}, {"imp": "top", "source": "실습 34번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake + Build'이고 들어가는 대표 술·리큐르가 [드라이 진]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["진 피즈", "Gin Fizz", "GinFizz", "진피즈"], "hint": "실습 34번 · 진 계열", "exp": "정답 칵테일은 '진 피즈 (Gin Fizz)'입니다."}]}, {"id": "l5", "unit": "u1", "title": "5. 브랜디(4종) & 데킬라(2종) 베이스 6종", "desc": "푸스 카페, 사이드카, 허니문, 브랜디 알렉산더, 마르가리타, 데킬라 선라이즈 (18문항)", "cards": [{"source": "기주별 총정리표 · p.2", "title": "1) 브랜디 Floating 1종 & Shake 3종", "body": "<ul><li><b>1. Pousse Café (푸스 카페):</b> <span class='hl'>Floating</span> / 브랜디 + <b>크림 드 민트</b></li><li><b>21. Sidecar (사이드카):</b> <span class='hl'>Shake</span> / 브랜디 + <b>트리플 섹</b></li><li><b>24. Honeymoon (허니문):</b> <span class='hl'>Shake</span> / <b>애플 브랜디</b> + <b>베네딕틴 D.O.M + 트리플 섹</b></li><li><b>38. Brandy Alexander (브랜디 알렉산더):</b> <span class='hl'>Shake</span> / 브랜디 + <b>크렘 드 카카오(브라운)</b></li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "2) 데킬라 베이스 2종", "body": "<ul><li><b>8. Margarita (마르가리타):</b> <span class='hl'>Shake</span> / 데킬라 + <b>트리플 섹</b></li><li><b>25. Tequila Sunrise (데킬라 선라이즈):</b> <span class='hl'>Build + Float</span> / 데킬라</li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "3) 핵심 암기 포인트 ①: 허니문은 '애플 브랜디'", "body": "<ul><li>일반 포도 브랜디가 아닌 <b>애플 브랜디(칼바도스 계열)</b> + 베네딕틴 D.O.M + 트리플 섹 조합입니다.</li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "4) 핵심 암기 포인트 ②: Floating 관련 3종", "body": "<ul><li>순수 Floating 2종(<b>푸스 카페, B-52</b>) + 복합 Build + Float 1종(<b>데킬라 선라이즈</b>)!</li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "5) 전체 6종 한눈에 복습", "body": "<ul><li>브랜디 4종(푸스 카페·사이드카·허니문·브랜디 알렉산더) + 데킬라 2종(마르가리타·데킬라 선라이즈)</li></ul>"}], "questions": [{"imp": "top", "source": "실습 1번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '푸스 카페 (Pousse Café)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["띄우기", "플로팅", "레이어링", "Floating", "Layering"], "hint": "대표 주류·리큐르: 브랜디 + 크림 드 민트", "exp": "'푸스 카페 (Pousse Café)'의 조주 기법은 Floating(띄우기)이며, 들어가는 주류·리큐르는 [브랜디 + 크림 드 민트]입니다."}, {"imp": "top", "source": "실습 1번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '푸스 카페 (Pousse Café)' (Floating)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["브랜디 + 크림 드 민트"], "requiredKeywords": ["브랜디", "민트"], "hint": "조주 기법: Floating (띄우기)", "exp": "'푸스 카페 (Pousse Café)'에는 [브랜디 + 크림 드 민트]가 들어갑니다."}, {"imp": "top", "source": "실습 1번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Floating'이고 들어가는 대표 술·리큐르가 [브랜디 + 크림 드 민트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["푸스 카페", "Pousse Café", "PousseCafé", "푸스카페", "Pousse Cafe"], "hint": "실습 1번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '푸스 카페 (Pousse Café)'입니다."}, {"imp": "top", "source": "실습 21번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '사이드카 (Sidecar)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 브랜디 + 트리플 섹", "exp": "'사이드카 (Sidecar)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [브랜디 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 21번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '사이드카 (Sidecar)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["브랜디 + 트리플 섹"], "requiredKeywords": ["브랜디", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'사이드카 (Sidecar)'에는 [브랜디 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 21번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [브랜디 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["사이드카", "Sidecar"], "hint": "실습 21번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '사이드카 (Sidecar)'입니다."}, {"imp": "top", "source": "실습 24번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '허니문 (Honeymoon)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹", "exp": "'허니문 (Honeymoon)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 24번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '허니문 (Honeymoon)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹"], "requiredKeywords": ["애플 브랜디", "베네딕틴", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'허니문 (Honeymoon)'에는 [애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 24번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["허니문", "Honeymoon"], "hint": "실습 24번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '허니문 (Honeymoon)'입니다."}, {"imp": "top", "source": "실습 38번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '브랜디 알렉산더 (Brandy Alexander)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 브랜디 + 크렘 드 카카오(브라운)", "exp": "'브랜디 알렉산더 (Brandy Alexander)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [브랜디 + 크렘 드 카카오(브라운)]입니다."}, {"imp": "top", "source": "실습 38번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '브랜디 알렉산더 (Brandy Alexander)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["브랜디 + 크렘 드 카카오(브라운)"], "requiredKeywords": ["브랜디", "카카오"], "hint": "조주 기법: Shake (흔들기)", "exp": "'브랜디 알렉산더 (Brandy Alexander)'에는 [브랜디 + 크렘 드 카카오(브라운)]가 들어갑니다."}, {"imp": "top", "source": "실습 38번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [브랜디 + 크렘 드 카카오(브라운)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["브랜디 알렉산더", "Brandy Alexander", "BrandyAlexander", "브랜디알렉산더"], "hint": "실습 38번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '브랜디 알렉산더 (Brandy Alexander)'입니다."}, {"imp": "top", "source": "실습 8번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '마르가리타 (Margarita)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 데킬라 + 트리플 섹", "exp": "'마르가리타 (Margarita)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [데킬라 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 8번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '마르가리타 (Margarita)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["데킬라 + 트리플 섹"], "requiredKeywords": ["데킬라", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'마르가리타 (Margarita)'에는 [데킬라 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 8번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [데킬라 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["마르가리타", "Margarita"], "hint": "실습 8번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '마르가리타 (Margarita)'입니다."}, {"imp": "top", "source": "실습 25번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '데킬라 선라이즈 (Tequila Sunrise)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["빌드 플러스 플로트", "직접 넣기 후 띄우기", "빌드 플로팅", "빌드 플로트", "Build + Float", "Build+Float", "Build Float"], "hint": "대표 주류·리큐르: 데킬라", "exp": "'데킬라 선라이즈 (Tequila Sunrise)'의 조주 기법은 Build + Float(빌드 플러스 플로트)이며, 들어가는 주류·리큐르는 [데킬라]입니다."}, {"imp": "top", "source": "실습 25번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '데킬라 선라이즈 (Tequila Sunrise)' (Build + Float)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["데킬라", "데킬라"], "requiredKeywords": ["데킬라"], "hint": "조주 기법: Build + Float (빌드 플러스 플로트)", "exp": "'데킬라 선라이즈 (Tequila Sunrise)'에는 [데킬라]가 들어갑니다."}, {"imp": "top", "source": "실습 25번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Build + Float'이고 들어가는 대표 술·리큐르가 [데킬라]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["데킬라 선라이즈", "Tequila Sunrise", "TequilaSunrise", "데킬라선라이즈"], "hint": "실습 25번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '데킬라 선라이즈 (Tequila Sunrise)'입니다."}]}, {"id": "l6", "unit": "u2", "title": "6. 한국 전통주 베이스 5종 (29~33번)", "desc": "힐링(감홍로), 진도(진도홍주), 풋사랑(안동소주), 금산(금산인삼주), 고창(복분자와인) (15문항)", "cards": [{"source": "기주별 총정리표 · p.2", "title": "1) 29. Healing (힐링) & 30. Jindo (진도)", "body": "<ul><li><b>29. Healing (힐링):</b> <span class='hl'>Shake</span> / <b>감홍로</b> + <b>베네딕틴 + 크렘 드 카시스</b></li><li><b>30. Jindo (진도):</b> <span class='hl'>Shake</span> / <b>진도 홍주</b> + <b>크렘 드 민트(화이트)</b></li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "2) 31. Puppy Love (풋사랑) & 32. Geumsan (금산)", "body": "<ul><li><b>31. Puppy Love (풋사랑):</b> <span class='hl'>Shake</span> / <b>안동소주</b> + <b>트리플 섹 + 애플 퍼커</b></li><li><b>32. Geumsan (금산):</b> <span class='hl'>Shake</span> / <b>금산 인삼주</b> + <b>깔루아 + 애플 퍼커</b></li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "3) 33. Gochang (고창) — 유일한 Stir!", "body": "<ul><li><b>33. Gochang (고창):</b> <span class='hl'>Stir</span> / <b>복분자 와인</b> + <b>트리플 섹</b></li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "4) 핵심 암기 포인트 ①: 전통주 기법 규칙", "body": "<ul><li>전통주 5종 중 <b>고창(Gochang)만 Stir</b>이고, 나머지 4종(힐링·진도·풋사랑·금산)은 모두 <b>Shake</b>!</li></ul>"}, {"source": "기주별 총정리표 · p.2", "title": "5) 핵심 암기 포인트 ②: 애플 퍼커 공통 2종", "body": "<ul><li><b>풋사랑(안동소주)</b>과 <b>금산(금산 인삼주)</b>에는 공통으로 <b>애플 퍼커</b>가 들어갑니다.</li></ul>"}], "questions": [{"imp": "top", "source": "실습 29번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '힐링 (Healing)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 감홍로 + 베네딕틴 + 크렘 드 카시스", "exp": "'힐링 (Healing)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [감홍로 + 베네딕틴 + 크렘 드 카시스]입니다."}, {"imp": "top", "source": "실습 29번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '힐링 (Healing)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["감홍로 + 베네딕틴 + 크렘 드 카시스"], "requiredKeywords": ["감홍로", "베네딕틴", "카시스"], "hint": "조주 기법: Shake (흔들기)", "exp": "'힐링 (Healing)'에는 [감홍로 + 베네딕틴 + 크렘 드 카시스]가 들어갑니다."}, {"imp": "top", "source": "실습 29번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [감홍로 + 베네딕틴 + 크렘 드 카시스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["힐링", "Healing"], "hint": "실습 29번 · 전통주 계열", "exp": "정답 칵테일은 '힐링 (Healing)'입니다."}, {"imp": "top", "source": "실습 30번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '진도 (Jindo)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 진도 홍주 + 크렘 드 민트(화이트)", "exp": "'진도 (Jindo)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [진도 홍주 + 크렘 드 민트(화이트)]입니다."}, {"imp": "top", "source": "실습 30번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '진도 (Jindo)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["진도 홍주 + 크렘 드 민트(화이트)"], "requiredKeywords": ["진도 홍주", "민트"], "hint": "조주 기법: Shake (흔들기)", "exp": "'진도 (Jindo)'에는 [진도 홍주 + 크렘 드 민트(화이트)]가 들어갑니다."}, {"imp": "top", "source": "실습 30번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [진도 홍주 + 크렘 드 민트(화이트)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["진도", "Jindo"], "hint": "실습 30번 · 전통주 계열", "exp": "정답 칵테일은 '진도 (Jindo)'입니다."}, {"imp": "top", "source": "실습 31번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '풋사랑 (Puppy Love)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 안동소주 + 트리플 섹 + 애플 퍼커", "exp": "'풋사랑 (Puppy Love)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [안동소주 + 트리플 섹 + 애플 퍼커]입니다."}, {"imp": "top", "source": "실습 31번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '풋사랑 (Puppy Love)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["안동소주 + 트리플 섹 + 애플 퍼커"], "requiredKeywords": ["안동소주", "트리플 섹", "애플 퍼커"], "hint": "조주 기법: Shake (흔들기)", "exp": "'풋사랑 (Puppy Love)'에는 [안동소주 + 트리플 섹 + 애플 퍼커]가 들어갑니다."}, {"imp": "top", "source": "실습 31번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [안동소주 + 트리플 섹 + 애플 퍼커]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["풋사랑", "Puppy Love", "PuppyLove"], "hint": "실습 31번 · 전통주 계열", "exp": "정답 칵테일은 '풋사랑 (Puppy Love)'입니다."}, {"imp": "top", "source": "실습 32번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '금산 (Geumsan)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 금산 인삼주 + 깔루아 + 애플 퍼커", "exp": "'금산 (Geumsan)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [금산 인삼주 + 깔루아 + 애플 퍼커]입니다."}, {"imp": "top", "source": "실습 32번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '금산 (Geumsan)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["금산 인삼주 + 깔루아 + 애플 퍼커"], "requiredKeywords": ["인삼주", "깔루아", "애플 퍼커"], "hint": "조주 기법: Shake (흔들기)", "exp": "'금산 (Geumsan)'에는 [금산 인삼주 + 깔루아 + 애플 퍼커]가 들어갑니다."}, {"imp": "top", "source": "실습 32번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [금산 인삼주 + 깔루아 + 애플 퍼커]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["금산", "Geumsan"], "hint": "실습 32번 · 전통주 계열", "exp": "정답 칵테일은 '금산 (Geumsan)'입니다."}, {"imp": "top", "source": "실습 33번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '고창 (Gochang)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 복분자 와인 + 트리플 섹", "exp": "'고창 (Gochang)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [복분자 와인 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 33번 · 기주별 총정리표 · p.2", "prompt": "칵테일 '고창 (Gochang)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["복분자 와인 + 트리플 섹"], "requiredKeywords": ["복분자", "트리플 섹"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'고창 (Gochang)'에는 [복분자 와인 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 33번 · 기주별 총정리표 · p.2", "prompt": "조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [복분자 와인 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["고창", "Gochang"], "hint": "실습 33번 · 전통주 계열", "exp": "정답 칵테일은 '고창 (Gochang)'입니다."}]}, {"id": "l7", "unit": "u2", "title": "7. 리큐르 중심 · 4대 증류주 혼합 · 와인 · 무알코올 (7종)", "desc": "B-52, 준 벅, 그래스호퍼, 롱아일랜드 아이스티, 키르, 버진 후르츠 펀치, 프레시 레몬 스쿼시 (21문항)", "cards": [{"source": "기주별 총정리표 · p.3", "title": "1) 리큐르 중심 조합 3종 (증류주 단독 기주 없음)", "body": "<ul><li><b>2. B-52:</b> <span class='hl'>Floating</span> / <b>깔루아 + 베일리스 + 그랑 마니에</b></li><li><b>12. June Bug (준 벅):</b> <span class='hl'>Shake</span> / <b>멜론 리큐르 + 코코넛 럼 + 바나나 리큐르</b></li><li><b>14. Grasshopper (그래스호퍼):</b> <span class='hl'>Shake</span> / <b>크렘 드 망트(그린) + 크렘 드 카카오(화이트)</b></li></ul>"}, {"source": "기주별 총정리표 · p.3", "title": "2) 4대 증류주 혼합 1종 (롱아일랜드 아이스티)", "body": "<ul><li><b>20. Long Island Iced Tea:</b> <span class='hl'>Build</span> / <b>드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹</b></li></ul>"}, {"source": "기주별 총정리표 · p.3", "title": "3) 화이트 와인 베이스 1종 (키르)", "body": "<ul><li><b>40. Kir (키르):</b> <span class='hl'>Build</span> / <b>화이트 와인</b> + <b>크렘 드 카시스</b></li></ul>"}, {"source": "기주별 총정리표 · p.3", "title": "4) 무알코올 2종 (35번 · 36번)", "body": "<ul><li><b>35. Virgin Fruit Punch (버진 후르츠 펀치):</b> <span class='hl'>Blending</span> / 무알코올</li><li><b>36. Fresh Lemon Squash (프레시 레몬 스쿼시):</b> <span class='hl'>Build</span> / 무알코올</li></ul>"}, {"source": "기주별 총정리표 · p.3", "title": "5) 전체 40종 최종 점검", "body": "<ul><li>지금까지 위스키(6)·럼(7)·보드카(5)·진(5)·브랜디/데킬라(6)·전통주(5)·기타(7) 총 41개 레시피를 모두 정리했습니다!</li></ul>"}], "questions": [{"imp": "top", "source": "실습 2번 · 기주별 총정리표 · p.3", "prompt": "칵테일 'B-52'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["띄우기", "플로팅", "레이어링", "Floating", "Layering"], "hint": "대표 주류·리큐르: 깔루아 + 베일리스 + 그랑 마니에", "exp": "'B-52'의 조주 기법은 Floating(띄우기)이며, 들어가는 주류·리큐르는 [깔루아 + 베일리스 + 그랑 마니에]입니다."}, {"imp": "top", "source": "실습 2번 · 기주별 총정리표 · p.3", "prompt": "칵테일 'B-52' (Floating)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["깔루아 + 베일리스 + 그랑 마니에"], "requiredKeywords": ["깔루아", "베일리스", "그랑 마니에"], "hint": "조주 기법: Floating (띄우기)", "exp": "'B-52'에는 [깔루아 + 베일리스 + 그랑 마니에]가 들어갑니다."}, {"imp": "top", "source": "실습 2번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Floating'이고 들어가는 대표 술·리큐르가 [깔루아 + 베일리스 + 그랑 마니에]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["B-52", "B52"], "hint": "실습 2번 · 기타 계열", "exp": "정답 칵테일은 'B-52'입니다."}, {"imp": "top", "source": "실습 12번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '준 벅 (June Bug)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 멜론 리큐르 + 코코넛 럼 + 바나나 리큐르", "exp": "'준 벅 (June Bug)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [멜론 리큐르 + 코코넛 럼 + 바나나 리큐르]입니다."}, {"imp": "top", "source": "실습 12번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '준 벅 (June Bug)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["멜론 리큐르 + 코코넛 럼 + 바나나 리큐르"], "requiredKeywords": ["멜론", "코코넛", "바나나"], "hint": "조주 기법: Shake (흔들기)", "exp": "'준 벅 (June Bug)'에는 [멜론 리큐르 + 코코넛 럼 + 바나나 리큐르]가 들어갑니다."}, {"imp": "top", "source": "실습 12번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [멜론 리큐르 + 코코넛 럼 + 바나나 리큐르]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["준 벅", "June Bug", "JuneBug", "준벅"], "hint": "실습 12번 · 기타 계열", "exp": "정답 칵테일은 '준 벅 (June Bug)'입니다."}, {"imp": "top", "source": "실습 14번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '그래스호퍼 (Grasshopper)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 크렘 드 망트(그린) + 크렘 드 카카오(화이트)", "exp": "'그래스호퍼 (Grasshopper)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [크렘 드 망트(그린) + 크렘 드 카카오(화이트)]입니다."}, {"imp": "top", "source": "실습 14번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '그래스호퍼 (Grasshopper)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["크렘 드 망트(그린) + 크렘 드 카카오(화이트)", "크림 드 민트 크림 드 카카오"], "requiredKeywords": ["망트", "카카오"], "hint": "조주 기법: Shake (흔들기)", "exp": "'그래스호퍼 (Grasshopper)'에는 [크렘 드 망트(그린) + 크렘 드 카카오(화이트)]가 들어갑니다."}, {"imp": "top", "source": "실습 14번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [크렘 드 망트(그린) + 크렘 드 카카오(화이트)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["그래스호퍼", "Grasshopper"], "hint": "실습 14번 · 기타 계열", "exp": "정답 칵테일은 '그래스호퍼 (Grasshopper)'입니다."}, {"imp": "top", "source": "실습 20번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '롱아일랜드 아이스티 (Long Island Iced Tea)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹", "exp": "'롱아일랜드 아이스티 (Long Island Iced Tea)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 20번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '롱아일랜드 아이스티 (Long Island Iced Tea)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹"], "requiredKeywords": ["진", "보드카", "럼", "데킬라", "트리플 섹"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'롱아일랜드 아이스티 (Long Island Iced Tea)'에는 [드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 20번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["롱아일랜드 아이스티", "Long Island Iced Tea", "LongIslandIcedTea", "롱아일랜드아이스티"], "hint": "실습 20번 · 기타 계열", "exp": "정답 칵테일은 '롱아일랜드 아이스티 (Long Island Iced Tea)'입니다."}, {"imp": "top", "source": "실습 40번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '키르 (Kir)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 화이트 와인 + 크렘 드 카시스", "exp": "'키르 (Kir)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [화이트 와인 + 크렘 드 카시스]입니다."}, {"imp": "top", "source": "실습 40번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '키르 (Kir)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["화이트 와인 + 크렘 드 카시스"], "requiredKeywords": ["화이트 와인", "카시스"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'키르 (Kir)'에는 [화이트 와인 + 크렘 드 카시스]가 들어갑니다."}, {"imp": "top", "source": "실습 40번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [화이트 와인 + 크렘 드 카시스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["키르", "Kir"], "hint": "실습 40번 · 기타 계열", "exp": "정답 칵테일은 '키르 (Kir)'입니다."}, {"imp": "top", "source": "실습 35번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '버진 후르츠 펀치 (Virgin Fruit Punch)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 무알코올", "exp": "'버진 후르츠 펀치 (Virgin Fruit Punch)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [무알코올]입니다."}, {"imp": "top", "source": "실습 35번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '버진 후르츠 펀치 (Virgin Fruit Punch)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["무알코올", "무알코올", "논알코올"], "requiredKeywords": ["무알코올"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'버진 후르츠 펀치 (Virgin Fruit Punch)'에는 [무알코올]가 들어갑니다."}, {"imp": "top", "source": "실습 35번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [무알코올]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["버진 후르츠 펀치", "Virgin Fruit Punch", "VirginFruitPunch", "버진후르츠펀치"], "hint": "실습 35번 · 기타 계열", "exp": "정답 칵테일은 '버진 후르츠 펀치 (Virgin Fruit Punch)'입니다."}, {"imp": "top", "source": "실습 36번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '프레시 레몬 스쿼시 (Fresh Lemon Squash)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 무알코올", "exp": "'프레시 레몬 스쿼시 (Fresh Lemon Squash)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [무알코올]입니다."}, {"imp": "top", "source": "실습 36번 · 기주별 총정리표 · p.3", "prompt": "칵테일 '프레시 레몬 스쿼시 (Fresh Lemon Squash)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["무알코올", "무알코올", "논알코올"], "requiredKeywords": ["무알코올"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'프레시 레몬 스쿼시 (Fresh Lemon Squash)'에는 [무알코올]가 들어갑니다."}, {"imp": "top", "source": "실습 36번 · 기주별 총정리표 · p.3", "prompt": "조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [무알코올]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["프레시 레몬 스쿼시", "Fresh Lemon Squash", "FreshLemonSquash", "프레시레몬스쿼시"], "hint": "실습 36번 · 기타 계열", "exp": "정답 칵테일은 '프레시 레몬 스쿼시 (Fresh Lemon Squash)'입니다."}]}];
+const MOCK_BANK = [{"imp": "top", "source": "실습 4번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '맨해튼 (Manhattan)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스", "exp": "'맨해튼 (Manhattan)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스]입니다."}, {"imp": "top", "source": "실습 4번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '맨해튼 (Manhattan)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스"], "requiredKeywords": ["버번", "베르무트", "비터스"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'맨해튼 (Manhattan)'에는 [버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스]가 들어갑니다."}, {"imp": "top", "source": "실습 4번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [버번 위스키 + 스위트 베르무트 + 앙고스투라 비터스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["맨해튼", "Manhattan"], "hint": "실습 4번 · 위스키 계열", "exp": "정답 칵테일은 '맨해튼 (Manhattan)'입니다."}, {"imp": "top", "source": "실습 5번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '올드 패션드 (Old Fashioned)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 버번 위스키 + 앙고스투라 비터스", "exp": "'올드 패션드 (Old Fashioned)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [버번 위스키 + 앙고스투라 비터스]입니다."}, {"imp": "top", "source": "실습 5번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '올드 패션드 (Old Fashioned)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키 + 앙고스투라 비터스"], "requiredKeywords": ["버번", "비터스"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'올드 패션드 (Old Fashioned)'에는 [버번 위스키 + 앙고스투라 비터스]가 들어갑니다."}, {"imp": "top", "source": "실습 5번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [버번 위스키 + 앙고스투라 비터스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["올드 패션드", "Old Fashioned", "OldFashioned", "올드패션드"], "hint": "실습 5번 · 위스키 계열", "exp": "정답 칵테일은 '올드 패션드 (Old Fashioned)'입니다."}, {"imp": "top", "source": "실습 9번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '위스키 사워 (Whiskey Sour)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["셰이크 플러스 빌드", "흔들기 후 직접 넣기", "셰이크 빌드", "쉐이크 빌드", "Shake + Build", "Shake+Build", "Shake Build"], "hint": "대표 주류·리큐르: 버번 위스키", "exp": "'위스키 사워 (Whiskey Sour)'의 조주 기법은 Shake + Build(셰이크 플러스 빌드)이며, 들어가는 주류·리큐르는 [버번 위스키]입니다."}, {"imp": "top", "source": "실습 9번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '위스키 사워 (Whiskey Sour)' (Shake + Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키", "버번 위스키", "버번"], "requiredKeywords": ["버번"], "hint": "조주 기법: Shake + Build (셰이크 플러스 빌드)", "exp": "'위스키 사워 (Whiskey Sour)'에는 [버번 위스키]가 들어갑니다."}, {"imp": "top", "source": "실습 9번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Shake + Build'이고 들어가는 대표 술·리큐르가 [버번 위스키]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["위스키 사워", "Whiskey Sour", "WhiskeySour", "위스키사워"], "hint": "실습 9번 · 위스키 계열", "exp": "정답 칵테일은 '위스키 사워 (Whiskey Sour)'입니다."}, {"imp": "top", "source": "실습 10번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '뉴욕 (New York)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 버번 위스키", "exp": "'뉴욕 (New York)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [버번 위스키]입니다."}, {"imp": "top", "source": "실습 10번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '뉴욕 (New York)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키", "버번 위스키", "버번"], "requiredKeywords": ["버번"], "hint": "조주 기법: Shake (흔들기)", "exp": "'뉴욕 (New York)'에는 [버번 위스키]가 들어갑니다."}, {"imp": "top", "source": "실습 10번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [버번 위스키]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["뉴욕", "New York", "NewYork"], "hint": "실습 10번 · 위스키 계열", "exp": "정답 칵테일은 '뉴욕 (New York)'입니다."}, {"imp": "top", "source": "실습 37번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '불바디에 (Boulevardier)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 버번 위스키 + 스위트 베르무트 + 캄파리", "exp": "'불바디에 (Boulevardier)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [버번 위스키 + 스위트 베르무트 + 캄파리]입니다."}, {"imp": "top", "source": "실습 37번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '불바디에 (Boulevardier)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["버번 위스키 + 스위트 베르무트 + 캄파리"], "requiredKeywords": ["버번", "베르무트", "캄파리"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'불바디에 (Boulevardier)'에는 [버번 위스키 + 스위트 베르무트 + 캄파리]가 들어갑니다."}, {"imp": "top", "source": "실습 37번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [버번 위스키 + 스위트 베르무트 + 캄파리]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["불바디에", "Boulevardier"], "hint": "실습 37번 · 위스키 계열", "exp": "정답 칵테일은 '불바디에 (Boulevardier)'입니다."}, {"imp": "top", "source": "실습 6번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '러스티 네일 (Rusty Nail)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 스카치 위스키 + 드람뷔", "exp": "'러스티 네일 (Rusty Nail)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [스카치 위스키 + 드람뷔]입니다."}, {"imp": "top", "source": "실습 6번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '러스티 네일 (Rusty Nail)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["스카치 위스키 + 드람뷔"], "requiredKeywords": ["스카치", "드람뷔"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'러스티 네일 (Rusty Nail)'에는 [스카치 위스키 + 드람뷔]가 들어갑니다."}, {"imp": "top", "source": "실습 6번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [스카치 위스키 + 드람뷔]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["러스티 네일", "Rusty Nail", "RustyNail", "러스티네일"], "hint": "실습 6번 · 위스키 계열", "exp": "정답 칵테일은 '러스티 네일 (Rusty Nail)'입니다."}, {"imp": "top", "source": "실습 11번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '다이키리 (Daiquiri)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 라이트 럼", "exp": "'다이키리 (Daiquiri)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [라이트 럼]입니다."}, {"imp": "top", "source": "실습 11번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '다이키리 (Daiquiri)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["라이트 럼", "라이트 럼", "럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Shake (흔들기)", "exp": "'다이키리 (Daiquiri)'에는 [라이트 럼]가 들어갑니다."}, {"imp": "top", "source": "실습 11번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [라이트 럼]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["다이키리", "Daiquiri"], "hint": "실습 11번 · 럼 계열", "exp": "정답 칵테일은 '다이키리 (Daiquiri)'입니다."}, {"imp": "top", "source": "실습 13번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '바카디 (Bacardi)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 바카디 럼 화이트", "exp": "'바카디 (Bacardi)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [바카디 럼 화이트]입니다."}, {"imp": "top", "source": "실습 13번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '바카디 (Bacardi)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["바카디 럼 화이트", "바카디 럼 화이트", "화이트 럼", "럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Shake (흔들기)", "exp": "'바카디 (Bacardi)'에는 [바카디 럼 화이트]가 들어갑니다."}, {"imp": "top", "source": "실습 13번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [바카디 럼 화이트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["바카디", "Bacardi"], "hint": "실습 13번 · 럼 계열", "exp": "정답 칵테일은 '바카디 (Bacardi)'입니다."}, {"imp": "top", "source": "실습 17번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '쿠바 리브레 (Cuba Libre)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 럼", "exp": "'쿠바 리브레 (Cuba Libre)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [럼]입니다."}, {"imp": "top", "source": "실습 17번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '쿠바 리브레 (Cuba Libre)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼", "럼", "화이트 럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'쿠바 리브레 (Cuba Libre)'에는 [럼]가 들어갑니다."}, {"imp": "top", "source": "실습 17번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [럼]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["쿠바 리브레", "Cuba Libre", "CubaLibre", "쿠바리브레"], "hint": "실습 17번 · 럼 계열", "exp": "정답 칵테일은 '쿠바 리브레 (Cuba Libre)'입니다."}, {"imp": "top", "source": "실습 26번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '피나 콜라다 (Piña Colada)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 럼", "exp": "'피나 콜라다 (Piña Colada)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [럼]입니다."}, {"imp": "top", "source": "실습 26번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '피나 콜라다 (Piña Colada)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼", "럼", "화이트 럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'피나 콜라다 (Piña Colada)'에는 [럼]가 들어갑니다."}, {"imp": "top", "source": "실습 26번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [럼]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["피나 콜라다", "Piña Colada", "PiñaColada", "피나콜라다", "Pina Colada"], "hint": "실습 26번 · 럼 계열", "exp": "정답 칵테일은 '피나 콜라다 (Piña Colada)'입니다."}, {"imp": "top", "source": "실습 27번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '마이 타이 (Mai Tai)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 럼 + 트리플 섹", "exp": "'마이 타이 (Mai Tai)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [럼 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 27번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '마이 타이 (Mai Tai)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼 + 트리플 섹"], "requiredKeywords": ["럼", "트리플 섹"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'마이 타이 (Mai Tai)'에는 [럼 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 27번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [럼 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["마이 타이", "Mai Tai", "MaiTai", "마이타이"], "hint": "실습 27번 · 럼 계열", "exp": "정답 칵테일은 '마이 타이 (Mai Tai)'입니다."}, {"imp": "top", "source": "실습 28번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '블루 하와이안 (Blue Hawaiian)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 럼 + 블루 큐라소 + 코코넛 럼(말리부)", "exp": "'블루 하와이안 (Blue Hawaiian)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [럼 + 블루 큐라소 + 코코넛 럼(말리부)]입니다."}, {"imp": "top", "source": "실습 28번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '블루 하와이안 (Blue Hawaiian)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["럼 + 블루 큐라소 + 코코넛 럼(말리부)"], "requiredKeywords": ["럼", "블루 큐라소"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'블루 하와이안 (Blue Hawaiian)'에는 [럼 + 블루 큐라소 + 코코넛 럼(말리부)]가 들어갑니다."}, {"imp": "top", "source": "실습 28번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [럼 + 블루 큐라소 + 코코넛 럼(말리부)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["블루 하와이안", "Blue Hawaiian", "BlueHawaiian", "블루하와이안"], "hint": "실습 28번 · 럼 계열", "exp": "정답 칵테일은 '블루 하와이안 (Blue Hawaiian)'입니다."}, {"imp": "top", "source": "실습 39번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '바카디 칵테일 (Bacardi Cocktail)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 바카디 럼 화이트", "exp": "'바카디 칵테일 (Bacardi Cocktail)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [바카디 럼 화이트]입니다."}, {"imp": "top", "source": "실습 39번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '바카디 칵테일 (Bacardi Cocktail)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["바카디 럼 화이트", "바카디 럼 화이트", "화이트 럼", "럼"], "requiredKeywords": ["럼"], "hint": "조주 기법: Shake (흔들기)", "exp": "'바카디 칵테일 (Bacardi Cocktail)'에는 [바카디 럼 화이트]가 들어갑니다."}, {"imp": "top", "source": "실습 39번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [바카디 럼 화이트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["바카디 칵테일", "Bacardi Cocktail", "BacardiCocktail", "바카디칵테일"], "hint": "실습 39번 · 럼 계열", "exp": "정답 칵테일은 '바카디 칵테일 (Bacardi Cocktail)'입니다."}, {"imp": "top", "source": "실습 7번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '블랙 러시안 (Black Russian)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 보드카 + 깔루아", "exp": "'블랙 러시안 (Black Russian)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [보드카 + 깔루아]입니다."}, {"imp": "top", "source": "실습 7번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '블랙 러시안 (Black Russian)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카 + 깔루아", "보드카 칼루아"], "requiredKeywords": ["보드카", "깔루아"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'블랙 러시안 (Black Russian)'에는 [보드카 + 깔루아]가 들어갑니다."}, {"imp": "top", "source": "실습 7번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [보드카 + 깔루아]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["블랙 러시안", "Black Russian", "BlackRussian", "블랙러시안"], "hint": "실습 7번 · 보드카 계열", "exp": "정답 칵테일은 '블랙 러시안 (Black Russian)'입니다."}, {"imp": "top", "source": "실습 15번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '애플 마티니 (Apple Martini)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 보드카 + 애플 퍼커", "exp": "'애플 마티니 (Apple Martini)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [보드카 + 애플 퍼커]입니다."}, {"imp": "top", "source": "실습 15번 · 기주별 총정리표 · p.1", "prompt": "[모의] 칵테일 '애플 마티니 (Apple Martini)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카 + 애플 퍼커"], "requiredKeywords": ["보드카", "애플 퍼커"], "hint": "조주 기법: Shake (흔들기)", "exp": "'애플 마티니 (Apple Martini)'에는 [보드카 + 애플 퍼커]가 들어갑니다."}, {"imp": "top", "source": "실습 15번 · 기주별 총정리표 · p.1", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [보드카 + 애플 퍼커]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["애플 마티니", "Apple Martini", "AppleMartini", "애플마티니"], "hint": "실습 15번 · 보드카 계열", "exp": "정답 칵테일은 '애플 마티니 (Apple Martini)'입니다."}, {"imp": "top", "source": "실습 16번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '코스모폴리탄 (Cosmopolitan)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 보드카 + 트리플 섹", "exp": "'코스모폴리탄 (Cosmopolitan)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [보드카 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 16번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '코스모폴리탄 (Cosmopolitan)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카 + 트리플 섹"], "requiredKeywords": ["보드카", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'코스모폴리탄 (Cosmopolitan)'에는 [보드카 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 16번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [보드카 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["코스모폴리탄", "Cosmopolitan"], "hint": "실습 16번 · 보드카 계열", "exp": "정답 칵테일은 '코스모폴리탄 (Cosmopolitan)'입니다."}, {"imp": "top", "source": "실습 18번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '시 브리즈 (Sea Breeze)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 보드카", "exp": "'시 브리즈 (Sea Breeze)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [보드카]입니다."}, {"imp": "top", "source": "실습 18번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '시 브리즈 (Sea Breeze)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카", "보드카"], "requiredKeywords": ["보드카"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'시 브리즈 (Sea Breeze)'에는 [보드카]가 들어갑니다."}, {"imp": "top", "source": "실습 18번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [보드카]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["시 브리즈", "Sea Breeze", "SeaBreeze", "시브리즈"], "hint": "실습 18번 · 보드카 계열", "exp": "정답 칵테일은 '시 브리즈 (Sea Breeze)'입니다."}, {"imp": "top", "source": "실습 22번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '모스코 뮬 (Moscow Mule)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 보드카", "exp": "'모스코 뮬 (Moscow Mule)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [보드카]입니다."}, {"imp": "top", "source": "실습 22번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '모스코 뮬 (Moscow Mule)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["보드카", "보드카"], "requiredKeywords": ["보드카"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'모스코 뮬 (Moscow Mule)'에는 [보드카]가 들어갑니다."}, {"imp": "top", "source": "실습 22번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [보드카]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["모스코 뮬", "Moscow Mule", "MoscowMule", "모스코뮬"], "hint": "실습 22번 · 보드카 계열", "exp": "정답 칵테일은 '모스코 뮬 (Moscow Mule)'입니다."}, {"imp": "top", "source": "실습 3번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '드라이 마티니 (Dry Martini)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 드라이 진 + 드라이 베르무트", "exp": "'드라이 마티니 (Dry Martini)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [드라이 진 + 드라이 베르무트]입니다."}, {"imp": "top", "source": "실습 3번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '드라이 마티니 (Dry Martini)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 드라이 베르무트"], "requiredKeywords": ["진", "베르무트"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'드라이 마티니 (Dry Martini)'에는 [드라이 진 + 드라이 베르무트]가 들어갑니다."}, {"imp": "top", "source": "실습 3번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [드라이 진 + 드라이 베르무트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["드라이 마티니", "Dry Martini", "DryMartini", "드라이마티니"], "hint": "실습 3번 · 진 계열", "exp": "정답 칵테일은 '드라이 마티니 (Dry Martini)'입니다."}, {"imp": "top", "source": "실습 16-2번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '싱가포르 슬링 (Singapore Sling)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["셰이크 플러스 빌드", "흔들기 후 직접 넣기", "셰이크 빌드", "쉐이크 빌드", "Shake + Build", "Shake+Build", "Shake Build"], "hint": "대표 주류·리큐르: 드라이 진 + 체리 브랜디", "exp": "'싱가포르 슬링 (Singapore Sling)'의 조주 기법은 Shake + Build(셰이크 플러스 빌드)이며, 들어가는 주류·리큐르는 [드라이 진 + 체리 브랜디]입니다."}, {"imp": "top", "source": "실습 16-2번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '싱가포르 슬링 (Singapore Sling)' (Shake + Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 체리 브랜디"], "requiredKeywords": ["진", "체리 브랜디"], "hint": "조주 기법: Shake + Build (셰이크 플러스 빌드)", "exp": "'싱가포르 슬링 (Singapore Sling)'에는 [드라이 진 + 체리 브랜디]가 들어갑니다."}, {"imp": "top", "source": "실습 16-2번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake + Build'이고 들어가는 대표 술·리큐르가 [드라이 진 + 체리 브랜디]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["싱가포르 슬링", "Singapore Sling", "SingaporeSling", "싱가포르슬링"], "hint": "실습 16-2번 · 진 계열", "exp": "정답 칵테일은 '싱가포르 슬링 (Singapore Sling)'입니다."}, {"imp": "top", "source": "실습 19번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '네그로니 (Negroni)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 드라이 진 + 스위트 베르무트 + 캄파리", "exp": "'네그로니 (Negroni)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [드라이 진 + 스위트 베르무트 + 캄파리]입니다."}, {"imp": "top", "source": "실습 19번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '네그로니 (Negroni)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 스위트 베르무트 + 캄파리"], "requiredKeywords": ["진", "베르무트", "캄파리"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'네그로니 (Negroni)'에는 [드라이 진 + 스위트 베르무트 + 캄파리]가 들어갑니다."}, {"imp": "top", "source": "실습 19번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [드라이 진 + 스위트 베르무트 + 캄파리]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["네그로니", "Negroni"], "hint": "실습 19번 · 진 계열", "exp": "정답 칵테일은 '네그로니 (Negroni)'입니다."}, {"imp": "top", "source": "실습 23번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '애프리콧 (Apricot)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 드라이 진 + 애프리콧 브랜디", "exp": "'애프리콧 (Apricot)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [드라이 진 + 애프리콧 브랜디]입니다."}, {"imp": "top", "source": "실습 23번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '애프리콧 (Apricot)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 애프리콧 브랜디", "드라이 진 아프리코트 브랜디"], "requiredKeywords": ["진", "애프리콧"], "hint": "조주 기법: Shake (흔들기)", "exp": "'애프리콧 (Apricot)'에는 [드라이 진 + 애프리콧 브랜디]가 들어갑니다."}, {"imp": "top", "source": "실습 23번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [드라이 진 + 애프리콧 브랜디]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["애프리콧", "Apricot"], "hint": "실습 23번 · 진 계열", "exp": "정답 칵테일은 '애프리콧 (Apricot)'입니다."}, {"imp": "top", "source": "실습 34번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '진 피즈 (Gin Fizz)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["셰이크 플러스 빌드", "흔들기 후 직접 넣기", "셰이크 빌드", "쉐이크 빌드", "Shake + Build", "Shake+Build", "Shake Build"], "hint": "대표 주류·리큐르: 드라이 진", "exp": "'진 피즈 (Gin Fizz)'의 조주 기법은 Shake + Build(셰이크 플러스 빌드)이며, 들어가는 주류·리큐르는 [드라이 진]입니다."}, {"imp": "top", "source": "실습 34번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '진 피즈 (Gin Fizz)' (Shake + Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진", "드라이 진", "진"], "requiredKeywords": ["진"], "hint": "조주 기법: Shake + Build (셰이크 플러스 빌드)", "exp": "'진 피즈 (Gin Fizz)'에는 [드라이 진]가 들어갑니다."}, {"imp": "top", "source": "실습 34번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake + Build'이고 들어가는 대표 술·리큐르가 [드라이 진]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["진 피즈", "Gin Fizz", "GinFizz", "진피즈"], "hint": "실습 34번 · 진 계열", "exp": "정답 칵테일은 '진 피즈 (Gin Fizz)'입니다."}, {"imp": "top", "source": "실습 1번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '푸스 카페 (Pousse Café)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["띄우기", "플로팅", "레이어링", "Floating", "Layering"], "hint": "대표 주류·리큐르: 브랜디 + 크림 드 민트", "exp": "'푸스 카페 (Pousse Café)'의 조주 기법은 Floating(띄우기)이며, 들어가는 주류·리큐르는 [브랜디 + 크림 드 민트]입니다."}, {"imp": "top", "source": "실습 1번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '푸스 카페 (Pousse Café)' (Floating)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["브랜디 + 크림 드 민트"], "requiredKeywords": ["브랜디", "민트"], "hint": "조주 기법: Floating (띄우기)", "exp": "'푸스 카페 (Pousse Café)'에는 [브랜디 + 크림 드 민트]가 들어갑니다."}, {"imp": "top", "source": "실습 1번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Floating'이고 들어가는 대표 술·리큐르가 [브랜디 + 크림 드 민트]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["푸스 카페", "Pousse Café", "PousseCafé", "푸스카페", "Pousse Cafe"], "hint": "실습 1번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '푸스 카페 (Pousse Café)'입니다."}, {"imp": "top", "source": "실습 21번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '사이드카 (Sidecar)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 브랜디 + 트리플 섹", "exp": "'사이드카 (Sidecar)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [브랜디 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 21번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '사이드카 (Sidecar)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["브랜디 + 트리플 섹"], "requiredKeywords": ["브랜디", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'사이드카 (Sidecar)'에는 [브랜디 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 21번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [브랜디 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["사이드카", "Sidecar"], "hint": "실습 21번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '사이드카 (Sidecar)'입니다."}, {"imp": "top", "source": "실습 24번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '허니문 (Honeymoon)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹", "exp": "'허니문 (Honeymoon)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 24번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '허니문 (Honeymoon)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹"], "requiredKeywords": ["애플 브랜디", "베네딕틴", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'허니문 (Honeymoon)'에는 [애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 24번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [애플 브랜디 + 베네딕틴 D.O.M + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["허니문", "Honeymoon"], "hint": "실습 24번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '허니문 (Honeymoon)'입니다."}, {"imp": "top", "source": "실습 38번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '브랜디 알렉산더 (Brandy Alexander)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 브랜디 + 크렘 드 카카오(브라운)", "exp": "'브랜디 알렉산더 (Brandy Alexander)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [브랜디 + 크렘 드 카카오(브라운)]입니다."}, {"imp": "top", "source": "실습 38번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '브랜디 알렉산더 (Brandy Alexander)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["브랜디 + 크렘 드 카카오(브라운)"], "requiredKeywords": ["브랜디", "카카오"], "hint": "조주 기법: Shake (흔들기)", "exp": "'브랜디 알렉산더 (Brandy Alexander)'에는 [브랜디 + 크렘 드 카카오(브라운)]가 들어갑니다."}, {"imp": "top", "source": "실습 38번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [브랜디 + 크렘 드 카카오(브라운)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["브랜디 알렉산더", "Brandy Alexander", "BrandyAlexander", "브랜디알렉산더"], "hint": "실습 38번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '브랜디 알렉산더 (Brandy Alexander)'입니다."}, {"imp": "top", "source": "실습 8번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '마르가리타 (Margarita)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 데킬라 + 트리플 섹", "exp": "'마르가리타 (Margarita)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [데킬라 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 8번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '마르가리타 (Margarita)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["데킬라 + 트리플 섹"], "requiredKeywords": ["데킬라", "트리플 섹"], "hint": "조주 기법: Shake (흔들기)", "exp": "'마르가리타 (Margarita)'에는 [데킬라 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 8번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [데킬라 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["마르가리타", "Margarita"], "hint": "실습 8번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '마르가리타 (Margarita)'입니다."}, {"imp": "top", "source": "실습 25번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '데킬라 선라이즈 (Tequila Sunrise)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["빌드 플러스 플로트", "직접 넣기 후 띄우기", "빌드 플로팅", "빌드 플로트", "Build + Float", "Build+Float", "Build Float"], "hint": "대표 주류·리큐르: 데킬라", "exp": "'데킬라 선라이즈 (Tequila Sunrise)'의 조주 기법은 Build + Float(빌드 플러스 플로트)이며, 들어가는 주류·리큐르는 [데킬라]입니다."}, {"imp": "top", "source": "실습 25번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '데킬라 선라이즈 (Tequila Sunrise)' (Build + Float)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["데킬라", "데킬라"], "requiredKeywords": ["데킬라"], "hint": "조주 기법: Build + Float (빌드 플러스 플로트)", "exp": "'데킬라 선라이즈 (Tequila Sunrise)'에는 [데킬라]가 들어갑니다."}, {"imp": "top", "source": "실습 25번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Build + Float'이고 들어가는 대표 술·리큐르가 [데킬라]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["데킬라 선라이즈", "Tequila Sunrise", "TequilaSunrise", "데킬라선라이즈"], "hint": "실습 25번 · 브랜디_데킬라 계열", "exp": "정답 칵테일은 '데킬라 선라이즈 (Tequila Sunrise)'입니다."}, {"imp": "top", "source": "실습 29번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '힐링 (Healing)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 감홍로 + 베네딕틴 + 크렘 드 카시스", "exp": "'힐링 (Healing)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [감홍로 + 베네딕틴 + 크렘 드 카시스]입니다."}, {"imp": "top", "source": "실습 29번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '힐링 (Healing)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["감홍로 + 베네딕틴 + 크렘 드 카시스"], "requiredKeywords": ["감홍로", "베네딕틴", "카시스"], "hint": "조주 기법: Shake (흔들기)", "exp": "'힐링 (Healing)'에는 [감홍로 + 베네딕틴 + 크렘 드 카시스]가 들어갑니다."}, {"imp": "top", "source": "실습 29번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [감홍로 + 베네딕틴 + 크렘 드 카시스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["힐링", "Healing"], "hint": "실습 29번 · 전통주 계열", "exp": "정답 칵테일은 '힐링 (Healing)'입니다."}, {"imp": "top", "source": "실습 30번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '진도 (Jindo)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 진도 홍주 + 크렘 드 민트(화이트)", "exp": "'진도 (Jindo)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [진도 홍주 + 크렘 드 민트(화이트)]입니다."}, {"imp": "top", "source": "실습 30번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '진도 (Jindo)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["진도 홍주 + 크렘 드 민트(화이트)"], "requiredKeywords": ["진도 홍주", "민트"], "hint": "조주 기법: Shake (흔들기)", "exp": "'진도 (Jindo)'에는 [진도 홍주 + 크렘 드 민트(화이트)]가 들어갑니다."}, {"imp": "top", "source": "실습 30번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [진도 홍주 + 크렘 드 민트(화이트)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["진도", "Jindo"], "hint": "실습 30번 · 전통주 계열", "exp": "정답 칵테일은 '진도 (Jindo)'입니다."}, {"imp": "top", "source": "실습 31번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '풋사랑 (Puppy Love)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 안동소주 + 트리플 섹 + 애플 퍼커", "exp": "'풋사랑 (Puppy Love)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [안동소주 + 트리플 섹 + 애플 퍼커]입니다."}, {"imp": "top", "source": "실습 31번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '풋사랑 (Puppy Love)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["안동소주 + 트리플 섹 + 애플 퍼커"], "requiredKeywords": ["안동소주", "트리플 섹", "애플 퍼커"], "hint": "조주 기법: Shake (흔들기)", "exp": "'풋사랑 (Puppy Love)'에는 [안동소주 + 트리플 섹 + 애플 퍼커]가 들어갑니다."}, {"imp": "top", "source": "실습 31번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [안동소주 + 트리플 섹 + 애플 퍼커]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["풋사랑", "Puppy Love", "PuppyLove"], "hint": "실습 31번 · 전통주 계열", "exp": "정답 칵테일은 '풋사랑 (Puppy Love)'입니다."}, {"imp": "top", "source": "실습 32번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '금산 (Geumsan)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 금산 인삼주 + 깔루아 + 애플 퍼커", "exp": "'금산 (Geumsan)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [금산 인삼주 + 깔루아 + 애플 퍼커]입니다."}, {"imp": "top", "source": "실습 32번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '금산 (Geumsan)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["금산 인삼주 + 깔루아 + 애플 퍼커"], "requiredKeywords": ["인삼주", "깔루아", "애플 퍼커"], "hint": "조주 기법: Shake (흔들기)", "exp": "'금산 (Geumsan)'에는 [금산 인삼주 + 깔루아 + 애플 퍼커]가 들어갑니다."}, {"imp": "top", "source": "실습 32번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [금산 인삼주 + 깔루아 + 애플 퍼커]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["금산", "Geumsan"], "hint": "실습 32번 · 전통주 계열", "exp": "정답 칵테일은 '금산 (Geumsan)'입니다."}, {"imp": "top", "source": "실습 33번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '고창 (Gochang)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["휘젓기", "스터", "스터링", "Stir", "Stirring"], "hint": "대표 주류·리큐르: 복분자 와인 + 트리플 섹", "exp": "'고창 (Gochang)'의 조주 기법은 Stir(휘젓기)이며, 들어가는 주류·리큐르는 [복분자 와인 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 33번 · 기주별 총정리표 · p.2", "prompt": "[모의] 칵테일 '고창 (Gochang)' (Stir)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["복분자 와인 + 트리플 섹"], "requiredKeywords": ["복분자", "트리플 섹"], "hint": "조주 기법: Stir (휘젓기)", "exp": "'고창 (Gochang)'에는 [복분자 와인 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 33번 · 기주별 총정리표 · p.2", "prompt": "[모의] 조주 기법이 'Stir'이고 들어가는 대표 술·리큐르가 [복분자 와인 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["고창", "Gochang"], "hint": "실습 33번 · 전통주 계열", "exp": "정답 칵테일은 '고창 (Gochang)'입니다."}, {"imp": "top", "source": "실습 2번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 'B-52'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["띄우기", "플로팅", "레이어링", "Floating", "Layering"], "hint": "대표 주류·리큐르: 깔루아 + 베일리스 + 그랑 마니에", "exp": "'B-52'의 조주 기법은 Floating(띄우기)이며, 들어가는 주류·리큐르는 [깔루아 + 베일리스 + 그랑 마니에]입니다."}, {"imp": "top", "source": "실습 2번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 'B-52' (Floating)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["깔루아 + 베일리스 + 그랑 마니에"], "requiredKeywords": ["깔루아", "베일리스", "그랑 마니에"], "hint": "조주 기법: Floating (띄우기)", "exp": "'B-52'에는 [깔루아 + 베일리스 + 그랑 마니에]가 들어갑니다."}, {"imp": "top", "source": "실습 2번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Floating'이고 들어가는 대표 술·리큐르가 [깔루아 + 베일리스 + 그랑 마니에]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["B-52", "B52"], "hint": "실습 2번 · 기타 계열", "exp": "정답 칵테일은 'B-52'입니다."}, {"imp": "top", "source": "실습 12번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '준 벅 (June Bug)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 멜론 리큐르 + 코코넛 럼 + 바나나 리큐르", "exp": "'준 벅 (June Bug)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [멜론 리큐르 + 코코넛 럼 + 바나나 리큐르]입니다."}, {"imp": "top", "source": "실습 12번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '준 벅 (June Bug)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["멜론 리큐르 + 코코넛 럼 + 바나나 리큐르"], "requiredKeywords": ["멜론", "코코넛", "바나나"], "hint": "조주 기법: Shake (흔들기)", "exp": "'준 벅 (June Bug)'에는 [멜론 리큐르 + 코코넛 럼 + 바나나 리큐르]가 들어갑니다."}, {"imp": "top", "source": "실습 12번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [멜론 리큐르 + 코코넛 럼 + 바나나 리큐르]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["준 벅", "June Bug", "JuneBug", "준벅"], "hint": "실습 12번 · 기타 계열", "exp": "정답 칵테일은 '준 벅 (June Bug)'입니다."}, {"imp": "top", "source": "실습 14번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '그래스호퍼 (Grasshopper)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["흔들기", "셰이크", "셰이킹", "쉐이크", "쉐이킹", "Shake", "Shaking"], "hint": "대표 주류·리큐르: 크렘 드 망트(그린) + 크렘 드 카카오(화이트)", "exp": "'그래스호퍼 (Grasshopper)'의 조주 기법은 Shake(흔들기)이며, 들어가는 주류·리큐르는 [크렘 드 망트(그린) + 크렘 드 카카오(화이트)]입니다."}, {"imp": "top", "source": "실습 14번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '그래스호퍼 (Grasshopper)' (Shake)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["크렘 드 망트(그린) + 크렘 드 카카오(화이트)", "크림 드 민트 크림 드 카카오"], "requiredKeywords": ["망트", "카카오"], "hint": "조주 기법: Shake (흔들기)", "exp": "'그래스호퍼 (Grasshopper)'에는 [크렘 드 망트(그린) + 크렘 드 카카오(화이트)]가 들어갑니다."}, {"imp": "top", "source": "실습 14번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Shake'이고 들어가는 대표 술·리큐르가 [크렘 드 망트(그린) + 크렘 드 카카오(화이트)]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["그래스호퍼", "Grasshopper"], "hint": "실습 14번 · 기타 계열", "exp": "정답 칵테일은 '그래스호퍼 (Grasshopper)'입니다."}, {"imp": "top", "source": "실습 20번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '롱아일랜드 아이스티 (Long Island Iced Tea)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹", "exp": "'롱아일랜드 아이스티 (Long Island Iced Tea)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹]입니다."}, {"imp": "top", "source": "실습 20번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '롱아일랜드 아이스티 (Long Island Iced Tea)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹"], "requiredKeywords": ["진", "보드카", "럼", "데킬라", "트리플 섹"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'롱아일랜드 아이스티 (Long Island Iced Tea)'에는 [드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹]가 들어갑니다."}, {"imp": "top", "source": "실습 20번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [드라이 진 + 보드카 + 화이트 럼 + 데킬라 + 트리플 섹]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["롱아일랜드 아이스티", "Long Island Iced Tea", "LongIslandIcedTea", "롱아일랜드아이스티"], "hint": "실습 20번 · 기타 계열", "exp": "정답 칵테일은 '롱아일랜드 아이스티 (Long Island Iced Tea)'입니다."}, {"imp": "top", "source": "실습 40번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '키르 (Kir)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 화이트 와인 + 크렘 드 카시스", "exp": "'키르 (Kir)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [화이트 와인 + 크렘 드 카시스]입니다."}, {"imp": "top", "source": "실습 40번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '키르 (Kir)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["화이트 와인 + 크렘 드 카시스"], "requiredKeywords": ["화이트 와인", "카시스"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'키르 (Kir)'에는 [화이트 와인 + 크렘 드 카시스]가 들어갑니다."}, {"imp": "top", "source": "실습 40번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [화이트 와인 + 크렘 드 카시스]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["키르", "Kir"], "hint": "실습 40번 · 기타 계열", "exp": "정답 칵테일은 '키르 (Kir)'입니다."}, {"imp": "top", "source": "실습 35번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '버진 후르츠 펀치 (Virgin Fruit Punch)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["블렌딩", "블렌드", "Blending", "Blend"], "hint": "대표 주류·리큐르: 무알코올", "exp": "'버진 후르츠 펀치 (Virgin Fruit Punch)'의 조주 기법은 Blending(블렌딩)이며, 들어가는 주류·리큐르는 [무알코올]입니다."}, {"imp": "top", "source": "실습 35번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '버진 후르츠 펀치 (Virgin Fruit Punch)' (Blending)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["무알코올", "무알코올", "논알코올"], "requiredKeywords": ["무알코올"], "hint": "조주 기법: Blending (블렌딩)", "exp": "'버진 후르츠 펀치 (Virgin Fruit Punch)'에는 [무알코올]가 들어갑니다."}, {"imp": "top", "source": "실습 35번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Blending'이고 들어가는 대표 술·리큐르가 [무알코올]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["버진 후르츠 펀치", "Virgin Fruit Punch", "VirginFruitPunch", "버진후르츠펀치"], "hint": "실습 35번 · 기타 계열", "exp": "정답 칵테일은 '버진 후르츠 펀치 (Virgin Fruit Punch)'입니다."}, {"imp": "top", "source": "실습 36번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '프레시 레몬 스쿼시 (Fresh Lemon Squash)'의 조주(제조) 기법은? (한국어 입력 가능, 영어는 선택)", "accept": ["직접 넣기", "빌드", "빌딩", "Build", "Building"], "hint": "대표 주류·리큐르: 무알코올", "exp": "'프레시 레몬 스쿼시 (Fresh Lemon Squash)'의 조주 기법은 Build(직접 넣기)이며, 들어가는 주류·리큐르는 [무알코올]입니다."}, {"imp": "top", "source": "실습 36번 · 기주별 총정리표 · p.3", "prompt": "[모의] 칵테일 '프레시 레몬 스쿼시 (Fresh Lemon Squash)' (Build)에 들어가는 대표 술(기주)과 리큐르를 모두 쓰세요.", "accept": ["무알코올", "무알코올", "논알코올"], "requiredKeywords": ["무알코올"], "hint": "조주 기법: Build (직접 넣기)", "exp": "'프레시 레몬 스쿼시 (Fresh Lemon Squash)'에는 [무알코올]가 들어갑니다."}, {"imp": "top", "source": "실습 36번 · 기주별 총정리표 · p.3", "prompt": "[모의] 조주 기법이 'Build'이고 들어가는 대표 술·리큐르가 [무알코올]인 칵테일 이름은? (한국어 입력 가능, 영어는 선택)", "accept": ["프레시 레몬 스쿼시", "Fresh Lemon Squash", "FreshLemonSquash", "프레시레몬스쿼시"], "hint": "실습 36번 · 기타 계열", "exp": "정답 칵테일은 '프레시 레몬 스쿼시 (Fresh Lemon Squash)'입니다."}, {"imp": "top", "source": "기주별 총정리표 · 전체", "prompt": "[모의] 전체 실습 칵테일 중 조주 기법이 'Stir'인 4가지를 모두 쓰세요. (한국어 입력 가능)", "accept": ["드라이 마티니, 맨해튼, 고창, 불바디에", "마티니 맨해튼 고창 불바디에", "Dry Martini, Manhattan, Gochang, Boulevardier"], "requiredKeywords": ["마티니", "맨해튼", "고창", "불바디에"], "hint": "진 1종 + 버번 2종 + 전통주 1종", "exp": "Stir 4종은 드라이 마티니, 맨해튼, 고창, 불바디에입니다."}, {"imp": "top", "source": "기주별 총정리표 · 전체", "prompt": "[모의] 전체 실습 칵테일 중 순수 'Floating' 기법을 사용하는 2가지 칵테일은? (한국어 입력 가능)", "accept": ["푸스 카페, B-52", "푸스 카페 B-52", "Pousse Café, B-52"], "requiredKeywords": ["푸스 카페", "B-52"], "hint": "실습 1번과 2번", "exp": "순수 Floating 2종은 푸스 카페와 B-52입니다. (데킬라 선라이즈는 Build + Float)"}, {"imp": "top", "source": "기주별 총정리표 · 전체", "prompt": "[모의] 전체 실습 칵테일 중 'Shake + Build' 복합 기법을 사용하는 3가지를 모두 쓰세요.", "accept": ["위스키 사워, 싱가포르 슬링, 진 피즈", "위스키사워 싱가포르슬링 진피즈", "Whiskey Sour, Singapore Sling, Gin Fizz"], "requiredKeywords": ["위스키 사워", "싱가포르 슬링", "진 피즈"], "hint": "버번 1종 + 드라이 진 2종", "exp": "Shake + Build 3종은 위스키 사워, 싱가포르 슬링, 진 피즈입니다."}, {"imp": "top", "source": "기주별 총정리표 · 전체", "prompt": "[모의] 알코올이 들어가는 칵테일 중 'Blending' 기법을 사용하며 모두 '럼(Rum)'을 기주로 쓰는 3가지는?", "accept": ["피나 콜라다, 마이 타이, 블루 하와이안", "피나콜라다 마이타이 블루하와이안", "Piña Colada, Mai Tai, Blue Hawaiian"], "requiredKeywords": ["피나 콜라다", "마이 타이", "블루 하와이안"], "hint": "실습 26, 27, 28번", "exp": "Blending 3종은 피나 콜라다, 마이 타이, 블루 하와이안입니다. (35번 버진 후르츠 펀치는 무알코올)"}, {"imp": "top", "source": "기주별 총정리표 · p.1", "prompt": "[모의] 위스키 베이스 6종 중 유일하게 '스카치 위스키'와 '드람뷔'를 사용하는 칵테일 이름은?", "accept": ["러스티 네일", "러스티네일", "Rusty Nail"], "hint": "Build 기법", "exp": "러스티 네일(Rusty Nail)만 스카치 위스키이며, 나머지 5종은 버번 위스키입니다."}, {"imp": "top", "source": "기주별 총정리표 · p.2", "prompt": "[모의] 한국 전통주 칵테일 5종 중 유일하게 'Stir' 기법을 사용하며 '복분자 와인'이 들어가는 칵테일은?", "accept": ["고창", "Gochang"], "hint": "실습 33번", "exp": "고창(Gochang)만 Stir 기법이며 복분자 와인 + 트리플 섹이 들어갑니다."}, {"imp": "top", "source": "기주별 총정리표 · p.2~3", "prompt": "[모의] 블랙커런트 리큐르인 '크렘 드 카시스'가 공통으로 들어가는 칵테일 2가지는?", "accept": ["힐링, 키르", "힐링 키르", "Healing, Kir"], "requiredKeywords": ["힐링", "키르"], "hint": "감홍로 칵테일 1종 + 화이트 와인 칵테일 1종", "exp": "힐링(감홍로+베네딕틴+크렘 드 카시스)과 키르(화이트 와인+크렘 드 카시스)입니다."}, {"imp": "top", "source": "기주별 총정리표 · p.1~2", "prompt": "[모의] '스위트 베르무트'와 '캄파리'가 공통으로 들어가며, 각각 드라이 진(Build)과 버번 위스키(Stir)를 쓰는 칵테일 2가지는?", "accept": ["네그로니, 불바디에", "네그로니 불바디에", "Negroni, Boulevardier"], "requiredKeywords": ["네그로니", "불바디에"], "hint": "실습 19번과 37번", "exp": "네그로니(드라이 진·Build)와 불바디에(버번 위스키·Stir)입니다."}, {"imp": "top", "source": "기주별 총정리표 · p.1~2", "prompt": "[모의] 부재료로 '앙고스투라 비터스'가 들어가는 버번 위스키 칵테일 2가지는?", "accept": ["맨해튼, 올드 패션드", "맨해튼 올드패션드", "Manhattan, Old Fashioned"], "requiredKeywords": ["맨해튼", "올드 패션드"], "hint": "실습 4번(Stir)과 5번(Build)", "exp": "맨해튼과 올드 패션드에 앙고스투라 비터스가 들어갑니다."}, {"imp": "top", "source": "기주별 총정리표 · p.2", "prompt": "[모의] 허브 리큐르 '베네딕틴 D.O.M'이 공통으로 들어가는 칵테일 2가지는?", "accept": ["허니문, 힐링", "허니문 힐링", "Honeymoon, Healing"], "requiredKeywords": ["허니문", "힐링"], "hint": "애플 브랜디 칵테일 1종 + 감홍로 칵테일 1종", "exp": "허니문(애플 브랜디+베네딕틴+트리플 섹)과 힐링(감홍로+베네딕틴+크렘 드 카시스)입니다."}, {"imp": "high", "source": "기주별 총정리표 · p.2", "prompt": "[모의] 과일 리큐르 '애플 퍼커'가 공통으로 들어가는 한국 전통주 칵테일 2가지는?", "accept": ["풋사랑, 금산", "풋사랑 금산", "Puppy Love, Geumsan"], "requiredKeywords": ["풋사랑", "금산"], "hint": "안동소주 칵테일 + 금산 인삼주 칵테일", "exp": "풋사랑(안동소주)과 금산(금산 인삼주)에 애플 퍼커가 들어갑니다."}, {"imp": "high", "source": "기주별 총정리표 · p.2~3", "prompt": "[모의] '크렘 드 카카오'가 들어가는 칵테일 2가지는? (브랜디 기반 1종 + 민트 리큐르 조합 1종)", "accept": ["브랜디 알렉산더, 그래스호퍼", "브랜디알렉산더 그래스호퍼", "Brandy Alexander, Grasshopper"], "requiredKeywords": ["브랜디 알렉산더", "그래스호퍼"], "hint": "브라운 카카오(38번) + 화이트 카카오(14번)", "exp": "브랜디 알렉산더(브랜디+크렘 드 카카오 브라운)와 그래스호퍼(크렘 드 망트 그린+크렘 드 카카오 화이트)입니다."}, {"imp": "high", "source": "기주별 총정리표 · p.3", "prompt": "[모의] 실습 40종 중 알코올이 전혀 들어가지 않는 무알코올 음료 2가지는?", "accept": ["버진 후르츠 펀치, 프레시 레몬 스쿼시", "버진후르츠펀치 프레시레몬스쿼시", "Virgin Fruit Punch, Fresh Lemon Squash"], "requiredKeywords": ["버진", "레몬 스쿼시"], "hint": "실습 35번과 36번", "exp": "버진 후르츠 펀치(Blending)와 프레시 레몬 스쿼시(Build) 2종입니다."}];
+
+// ==================== STATE MANAGEMENT ====================
+const STORAGE_KEY = 'cocktail_40_short_answer_master_v12';
+let state = {
+  xp: 0,
+  hearts: 5,
+  completedLessons: [],
+  wrongQuestions: [],
+  memos: {},
+  impFilter: 'all',
+  apiKey: ''
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+  } catch (e) { console.error(e); }
+  updateStatsUI();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) { console.error(e); }
+  updateStatsUI();
+}
+
+function getAllQuestionsPool() {
+  const all = [];
+  LESSONS.forEach(l => {
+    l.questions.forEach((q, idx) => {
+      all.push({ ...q, uid: `${l.id}_${idx}`, lessonId: l.id, origIdx: idx });
+    });
+  });
+  MOCK_BANK.forEach((q, idx) => {
+    all.push({ ...q, uid: `mock_${idx}`, lessonId: 'mock', origIdx: idx });
+  });
+  return all;
+}
+
+function updateStatsUI() {
+  document.getElementById('ui-hearts').textContent = state.hearts;
+  document.getElementById('ui-xp').textContent = state.xp;
+  const lvl = Math.floor(state.xp / 100) + 1;
+  document.getElementById('ui-lvl').textContent = lvl;
+  document.getElementById('wrong-count').textContent = state.wrongQuestions.length;
+  const totalCount = getAllQuestionsPool().length;
+  document.getElementById('mock-pool-count').textContent = totalCount;
+  const modalTotal = document.getElementById('modal-total-pool');
+  if (modalTotal) modalTotal.textContent = totalCount;
+
+  document.querySelectorAll('#importance-filters .chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.imp === state.impFilter);
+  });
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  renderHome();
+  showScreen('screen-home');
+}
+
+function setImpFilter(imp) {
+  state.impFilter = imp;
+  saveState();
+  renderHome();
+}
+
+function renderHome() {
+  const container = document.getElementById('dungeon-container');
+  container.innerHTML = '';
+  UNITS.forEach(unit => {
+    const unitLessons = LESSONS.filter(l => l.unit === unit.id);
+    const sec = document.createElement('div');
+    sec.className = 'unit-section';
+    sec.innerHTML = `
+      <div class="unit-header ${unit.color}">
+        <div>
+          <div class="unit-title">${unit.title}</div>
+          <div class="unit-sub">${unit.sub}</div>
+        </div>
+        <div style="font-weight:800; font-size:0.85rem; white-space:nowrap;">
+          ${unitLessons.filter(l => state.completedLessons.includes(l.id)).length} / ${unitLessons.length} 완료
+        </div>
+      </div>
+      <div class="lesson-grid"></div>
+    `;
+    const grid = sec.querySelector('.lesson-grid');
+    unitLessons.forEach(lesson => {
+      const done = state.completedLessons.includes(lesson.id);
+      const filteredCount = lesson.questions.filter(q => state.impFilter === 'all' || q.imp === state.impFilter).length;
+      const node = document.createElement('div');
+      node.className = 'lesson-node' + (done ? ' completed' : '');
+      node.innerHTML = `
+        <div class="lesson-badge">${done ? '✔ 클리어' : '키워드 던전'} · ${filteredCount}문항 · 개념카드 ${lesson.cards.length}장</div>
+        <div class="lesson-name">${lesson.title}</div>
+        <div class="lesson-desc">${lesson.desc}</div>
+      `;
+      node.onclick = () => openLesson(lesson.id);
+      grid.appendChild(node);
+    });
+    container.appendChild(sec);
+  });
+}
+
+let currentLesson = null;
+let cardIdx = 0;
+let activeQuizQueue = [];
+let qIdx = 0;
+let isMockMode = false;
+
+function openLesson(lessonId) {
+  if (state.hearts <= 0) {
+    alert('하트가 모두 소진되었습니다! 상단의 [+충전] 또는 [💖 하트 충전] 버튼을 눌러 충전해 주세요.');
+    return;
+  }
+  currentLesson = LESSONS.find(l => l.id === lessonId);
+  isMockMode = false;
+  cardIdx = 0;
+  renderCard();
+  showScreen('screen-cards');
+}
+
+function renderCard() {
+  const cards = currentLesson.cards;
+  const c = cards[cardIdx];
+  document.getElementById('card-step-text').textContent = `개념 카드 ${cardIdx + 1} / ${cards.length}`;
+  document.getElementById('card-source').textContent = `📄 출처: ${c.source}`;
+  document.getElementById('card-title').textContent = c.title;
+  document.getElementById('card-body').innerHTML = c.body;
+
+  document.getElementById('btn-card-prev').style.visibility = cardIdx > 0 ? 'visible' : 'hidden';
+  document.getElementById('btn-card-skip').style.display = cardIdx === 0 ? 'inline-block' : 'none';
+  document.getElementById('btn-card-next').textContent = (cardIdx === cards.length - 1) ? '문제 풀기 🚀' : '다음 카드 →';
+}
+
+function prevCard() { if (cardIdx > 0) { cardIdx--; renderCard(); } }
+function nextCard() {
+  if (cardIdx < currentLesson.cards.length - 1) {
+    cardIdx++;
+    renderCard();
+  } else {
+    startQuizFromCards();
+  }
+}
+
+function startQuizFromCards() {
+  let qs = currentLesson.questions
+    .map((q, idx) => ({ ...q, uid: `${currentLesson.id}_${idx}`, lessonId: currentLesson.id, origIdx: idx }))
+    .filter(q => state.impFilter === 'all' || q.imp === state.impFilter);
+  if (qs.length === 0) {
+    alert('선택한 중요도 필터에 해당하는 문제가 이 레슨에 없습니다. 전체 범위로 전환하여 시작합니다.');
+    qs = currentLesson.questions.map((q, idx) => ({ ...q, uid: `${currentLesson.id}_${idx}`, lessonId: currentLesson.id, origIdx: idx }));
+  }
+  activeQuizQueue = shuffle([...qs]);
+  qIdx = 0;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function openMockSetupModal() {
+  updateStatsUI();
+  document.getElementById('modal-mock').classList.add('open');
+}
+
+function startMockExam(count) {
+  closeModal('modal-mock');
+  if (state.hearts <= 0) { alert('하트를 먼저 충전해 주세요!'); return; }
+  isMockMode = true;
+  currentLesson = { id: 'mock_exam', title: `실전 모의고사 (${count}문항)` };
+  let pool = getAllQuestionsPool().filter(q => state.impFilter === 'all' || q.imp === state.impFilter);
+  if (pool.length === 0) pool = getAllQuestionsPool();
+  activeQuizQueue = shuffle(pool).slice(0, Math.min(count, pool.length));
+  qIdx = 0;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function startWrongNoteDungeon() {
+  if (state.wrongQuestions.length === 0) {
+    alert('현재 오답노트에 저장된 틀린 문제가 없습니다!');
+    return;
+  }
+  if (state.hearts <= 0) { alert('하트를 먼저 충전해 주세요!'); return; }
+  isMockMode = false;
+  currentLesson = { id: 'wrong_review', title: '오답 집중 복습' };
+  const allMap = new Map(getAllQuestionsPool().map(q => [q.uid, q]));
+  const pool = [];
+  state.wrongQuestions.forEach(wq => {
+    if (allMap.has(wq.uid)) pool.push({ ...allMap.get(wq.uid) });
+  });
+  if (pool.length === 0) {
+    alert('오답 데이터를 불러올 수 없습니다.');
+    return;
+  }
+  activeQuizQueue = shuffle(pool);
+  qIdx = 0;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+// ==================== STUDY MEMO TOGGLE & PERSISTENCE ====================
+function toggleStudyMemo() {
+  const drawer = document.getElementById('memo-drawer');
+  const btn = document.getElementById('btn-toggle-memo');
+  const isOpen = drawer.classList.toggle('open');
+  const q = activeQuizQueue[qIdx];
+  const hasMemo = q && state.memos[q.uid] && state.memos[q.uid].trim().length > 0;
+  btn.innerHTML = `${isOpen ? '📕 학습 메모 닫기' : '📝 학습 메모 열기'} <span id="memo-saved-indicator" style="color:var(--primary-dark); font-size:0.78rem;">${hasMemo ? '(메모 저장됨 ✔)' : ''}</span>`;
+  if (isOpen) {
+    setTimeout(() => document.getElementById('memo-textarea').focus(), 40);
+  }
+}
+
+function saveCurrentMemo() {
+  const q = activeQuizQueue[qIdx];
+  if (!q) return;
+  const val = document.getElementById('memo-textarea').value;
+  if (val.trim()) {
+    state.memos[q.uid] = val;
+  } else {
+    delete state.memos[q.uid];
+  }
+  saveState();
+  const ind = document.getElementById('memo-saved-indicator');
+  if (ind) ind.textContent = val.trim() ? '(메모 저장됨 ✔)' : '';
+}
+
+function syncMemoUI(q) {
+  const drawer = document.getElementById('memo-drawer');
+  const ta = document.getElementById('memo-textarea');
+  const btn = document.getElementById('btn-toggle-memo');
+  const existing = state.memos[q.uid] || '';
+  ta.value = existing;
+  drawer.classList.remove('open');
+  btn.innerHTML = `📝 학습 메모 열기 <span id="memo-saved-indicator" style="color:var(--primary-dark); font-size:0.78rem;">${existing.trim() ? '(메모 저장됨 ✔)' : ''}</span>`;
+}
+
+// ==================== QUIZ RENDER & GRADING (SHORT-ANSWER ONLY) ====================
+function renderQuestion() {
+  const q = activeQuizQueue[qIdx];
+  const pct = Math.round((qIdx / activeQuizQueue.length) * 100);
+  document.getElementById('quiz-progress').style.width = pct + '%';
+  document.getElementById('quiz-counter').textContent = `${qIdx + 1} / ${activeQuizQueue.length}`;
+  document.getElementById('q-source-tag').textContent = `📄 출처: ${q.source}`;
+
+  const impBadge = document.getElementById('q-imp-badge');
+  impBadge.className = 'imp-badge ' + (q.imp === 'top' ? 'imp-top' : q.imp === 'high' ? 'imp-high' : 'imp-mid');
+  impBadge.textContent = q.imp === 'top' ? '⭐ 최상 (형광펜·밑줄)' : q.imp === 'high' ? '🔷 상 (핵심 개념)' : '◽ 중 (일반 본문)';
+
+  document.getElementById('q-prompt').textContent = q.prompt;
+  const hintArea = document.getElementById('q-hint-area');
+  hintArea.innerHTML = q.hint ? `<div class="hint-pill">💡 힌트: ${q.hint}</div>` : '';
+
+  const area = document.getElementById('q-interactive-area');
+  area.innerHTML = '';
+
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  document.getElementById('btn-submit-answer').style.display = 'inline-block';
+  document.getElementById('btn-next-question').style.display = 'none';
+
+  syncMemoUI(q);
+
+  const inp = document.createElement('input');
+  inp.type = 'text';
+  inp.className = 'short-input';
+  inp.id = 'short-answer-box';
+  inp.placeholder = q.placeholder || '정답을 한국어로 입력하세요 (영어 표기는 선택사항 · Enter로 제출)';
+  inp.onkeydown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (document.getElementById('btn-submit-answer').style.display !== 'none') {
+        checkCurrentAnswer();
+      } else {
+        nextQuestion();
+      }
+    }
+  };
+  area.appendChild(inp);
+  setTimeout(() => inp.focus(), 40);
+}
+
+function normalizeAnswer(str) {
+  return str
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s\-\.\(\)\[\],·\/\+&]/g, '');
+}
+
+async function checkCurrentAnswer() {
+  const q = activeQuizQueue[qIdx];
+  const inp = document.getElementById('short-answer-box');
+  const userVal = inp.value.trim();
+  if (!userVal) { alert('단어 키워드 정답을 입력해 주세요!'); return; }
+  inp.disabled = true;
+
+  const btn = document.getElementById('btn-submit-answer');
+  btn.disabled = true;
+  btn.textContent = '채점 중...';
+
+  const normUser = normalizeAnswer(userVal);
+  let isCorrect = q.accept.some(ans => normalizeAnswer(ans) === normUser);
+
+  // If multi-keyword answer (e.g. "과일, 허브, 종자" or "Cap, Strainer, Body")
+  if (!isCorrect && q.requiredKeywords && q.requiredKeywords.length > 0) {
+    isCorrect = q.requiredKeywords.every(kw => normUser.includes(normalizeAnswer(kw)));
+  }
+
+  let matchedStr = isCorrect ? userVal : '일치하는 핵심 키워드 없음';
+  let missedStr = isCorrect ? '없음' : q.accept[0];
+
+  // Optional Gemini AI semantic verification if API key is provided and rule-based check didn't match
+  if (!isCorrect && state.apiKey) {
+    try {
+      const prompt = `당신은 음료학 실무 교수입니다. 학생의 단답형 답안을 의미 기준으로 채점하세요. 철자/띄어쓰기가 약간 다르거나 동의어라도 핵심 개념이 정확히 일치하면 정답(passed: true)으로 인정하세요.
+문제: ${q.prompt}
+모범답안: ${q.accept[0]}
+인정 키워드: ${q.accept.join(', ')}
+학생 답안: ${userVal}
+반드시 다음 JSON 형식으로만 응답하세요: {"passed": true/false, "matched": "맞은 핵심", "missed": "빠진 핵심"}`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+      const parsed = JSON.parse(raw);
+      isCorrect = !!parsed.passed;
+      matchedStr = parsed.matched || matchedStr;
+      missedStr = parsed.missed || missedStr;
+    } catch (e) {
+      console.warn('AI 채점 생략, 키워드 엔진 결과 사용:', e);
+    }
+  }
+
+  btn.disabled = false;
+  btn.textContent = '정답 확인 (Enter)';
+
+  const detailHtml = `
+    <div><b>✔ 모범답안:</b> ${q.accept[0]} ${q.accept.length > 1 ? `(${q.accept.slice(1, 3).join(', ')})` : ''}</div>
+    <div style="margin-top:4px;">${q.exp}</div>
+    <div class="ai-breakdown">
+      <div>✅ <b>맞은 핵심:</b> ${matchedStr} &nbsp;|&nbsp; ⚠️ <b>빠진 핵심:</b> ${missedStr}</div>
+    </div>
+  `;
+  finalizeAnswer(isCorrect, detailHtml, q);
+}
+
+function finalizeAnswer(isCorrect, detailHtml, q) {
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box show ' + (isCorrect ? 'ok' : 'no');
+  document.getElementById('fb-title').textContent = isCorrect ? '🎉 정답입니다! (+15 XP)' : '❌ 아쉬워요! 다시 한 번 복습해 봐요.';
+  document.getElementById('fb-detail').innerHTML = detailHtml;
+
+  if (isCorrect) {
+    state.xp += 15;
+    state.wrongQuestions = state.wrongQuestions.filter(w => w.uid !== q.uid);
+  } else {
+    state.hearts = Math.max(0, state.hearts - 1);
+    activeQuizQueue.push({ ...q });
+    const exists = state.wrongQuestions.some(w => w.uid === q.uid);
+    if (!exists) {
+      state.wrongQuestions.push({
+        uid: q.uid,
+        prompt: q.prompt,
+        correctText: q.accept.join(' / '),
+        source: q.source
+      });
+    }
+  }
+  saveState();
+
+  document.getElementById('btn-submit-answer').style.display = 'none';
+  document.getElementById('btn-next-question').style.display = 'inline-block';
+  document.getElementById('btn-next-question').focus();
+}
+
+function nextQuestion() {
+  if (state.hearts <= 0) {
+    if (confirm('하트가 모두 소진되었습니다! 지금 바로 하트를 5개로 충전하고 계속 이어서 푸시겠습니까?')) {
+      refillHearts(true);
+    } else {
+      goHome();
+      return;
+    }
+  }
+  qIdx++;
+  if (qIdx >= activeQuizQueue.length) {
+    if (!isMockMode && currentLesson && currentLesson.id !== 'wrong_review' && !state.completedLessons.includes(currentLesson.id)) {
+      state.completedLessons.push(currentLesson.id);
+    }
+    state.xp += isMockMode ? 50 : 30;
+    saveState();
+    alert(`🎊 ${currentLesson ? currentLesson.title : '학습'} 완료! 보너스 +${isMockMode ? 50 : 30} XP를 획득했습니다!`);
+    goHome();
+  } else {
+    renderQuestion();
+  }
+}
+
+function openWrongModal() {
+  const body = document.getElementById('wrong-list-body');
+  const memoEntries = Object.entries(state.memos || {}).filter(([k, v]) => v && v.trim());
+  let html = '';
+
+  if (state.wrongQuestions.length === 0) {
+    html += '<p style="color:var(--text-light); padding:10px 0;">저장된 오답이 없습니다. 완벽해요! 👏</p>';
+  } else {
+    html += `<h4 style="margin-bottom:8px; color:var(--danger-dark);">❌ 오답 목록 (${state.wrongQuestions.length}건)</h4>`;
+    html += state.wrongQuestions.map((w, idx) => `
+      <div class="wrong-item">
+        <div style="font-size:0.76rem; color:var(--secondary-dark); font-weight:700;">${w.source}</div>
+        <div style="font-weight:800; margin:4px 0;">${idx + 1}. ${w.prompt}</div>
+        <div style="font-size:0.88rem; color:var(--primary-dark); font-weight:700;">✔ 정답: ${w.correctText}</div>
+        ${state.memos[w.uid] ? `<div style="margin-top:4px; background:#fffbeb; padding:6px 8px; border-radius:6px; font-size:0.84rem; color:#92400e;">📝 내 메모: ${state.memos[w.uid]}</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  if (memoEntries.length > 0) {
+    const allMap = new Map(getAllQuestionsPool().map(q => [q.uid, q]));
+    html += `<h4 style="margin-top:18px; margin-bottom:8px; color:#92400e; border-top:2px solid var(--border); padding-top:12px;">📝 내가 작성한 학습 메모 모아보기 (${memoEntries.length}건)</h4>`;
+    html += memoEntries.map(([uid, text]) => {
+      const qObj = allMap.get(uid);
+      return `
+        <div class="wrong-item">
+          <div style="font-size:0.76rem; color:var(--text-light); font-weight:700;">${qObj ? qObj.source : uid}</div>
+          <div style="font-weight:700; font-size:0.9rem; margin:3px 0;">${qObj ? qObj.prompt : '문항 메모'}</div>
+          <div style="background:#fffbeb; border:1px solid #fde68a; padding:8px; border-radius:8px; font-size:0.88rem; color:#78350f;">${text}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  body.innerHTML = html;
+  document.getElementById('modal-wrong').classList.add('open');
+}
+
+function openSettingsModal() {
+  document.getElementById('api-key-input').value = state.apiKey || '';
+  document.getElementById('modal-settings').classList.add('open');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function saveApiKey() {
+  state.apiKey = document.getElementById('api-key-input').value.trim();
+  saveState();
+  alert('설정이 저장되었습니다!');
+  closeModal('modal-settings');
+}
+
+function refillHearts(silent = false) {
+  state.hearts = 5;
+  saveState();
+  if (!silent) alert('하트가 5개로 가득 충전되었습니다! 💖');
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cocktail_40_short_answer_progress.json';
+  a.click();
+}
+
+function resetAllProgress() {
+  if (confirm('모든 XP, 클리어 기록, 오답노트, 학습 메모를 초기화할까요?')) {
+    state = { xp: 0, hearts: 5, completedLessons: [], wrongQuestions: [], memos: {}, impFilter: 'all', apiKey: state.apiKey };
+    saveState();
+    renderHome();
+    closeModal('modal-settings');
+  }
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+loadState();
+renderHome();
+</script>
+</body>
+</html>
